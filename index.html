@@ -10,7 +10,7 @@ html, body { margin: 0; padding: 0; }
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background: #ffffff; color: #2c2c2c; line-height: 1.4;
-    -webkit-font-smoothing: antialiased; padding-bottom: 150px;
+    -webkit-font-smoothing: antialiased; padding-bottom: 110px;
 }
 
 .logo-wrap { text-align: center; padding: 16px 12px 8px 12px; }
@@ -60,13 +60,16 @@ body {
 
 .category-section { padding: 0 12px; }
 .category-section.hidden { display: none; }
+.category-section .category-header { margin: 12px 0 0 0; }
 
 .category-header {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 16px 4px; margin: 0;
+    padding: 14px 16px; margin: 0;
     font-size: 12px; font-weight: 600; letter-spacing: 3px;
-    text-transform: uppercase; color: #2c2c2c;
-    cursor: pointer; border-bottom: 1px solid #eeeeee;
+    text-transform: uppercase; color: #ffffff;
+    background: #2e7d32;
+    border-radius: 10px;
+    cursor: pointer;
     user-select: none; -webkit-user-select: none;
 }
 .category-header .header-left {
@@ -75,14 +78,14 @@ body {
 }
 .category-header .show-all-label {
     font-size: 10px;
-    color: #999999;
+    color: #c8e6c9;
     letter-spacing: 0.5px;
     text-transform: none;
     font-weight: 400;
     transition: color 0.2s;
 }
 .category-header .arrow {
-    font-size: 10px; color: #bbbbbb; transition: transform 0.3s ease;
+    font-size: 10px; color: #ffffff; transition: transform 0.3s ease;
 }
 .category-section.collapsed .category-header .arrow { transform: rotate(-90deg); }
 
@@ -347,30 +350,6 @@ body {
 .scroll-top.visible { display: flex; opacity: 1; }
 .scroll-top:active { transform: scale(0.9); }
 
-.bottom-chips {
-    position: fixed; bottom: 0; left: 0; right: 0;
-    background: rgba(255, 255, 255, 0.98);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    display: flex; gap: 8px; padding: 10px 12px;
-    overflow-x: auto; scrollbar-width: none;
-    border-top: 1px solid #eeeeee;
-    z-index: 195;
-    padding-bottom: max(10px, env(safe-area-inset-bottom));
-    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
-}
-.bottom-chips::-webkit-scrollbar { display: none; }
-.bottom-chips.hidden-by-cart { transform: translateY(100%); }
-
-.chip {
-    flex-shrink: 0; padding: 7px 14px; border-radius: 20px;
-    border: 1px solid #eeeeee; background: #ffffff;
-    font-size: 12px; color: #666666; cursor: pointer;
-    white-space: nowrap; font-family: inherit; font-weight: 500;
-    transition: all 0.15s ease;
-}
-.chip:active { transform: scale(0.95); background: #f0f0f0; }
-.chip.active { background: #2c2c2c; color: #ffffff; border-color: #2c2c2c; }
-
 .cart-bar {
     position: fixed; bottom: 0; left: 0; right: 0;
     background: #2c2c2c; color: #ffffff;
@@ -553,10 +532,9 @@ body {
     .card .name { font-size: 16px; }
     .card .price { font-size: 16px; }
     .card .description { font-size: 13px; }
-    .category-header { font-size: 13px; letter-spacing: 4px; padding: 20px 4px; }
+    .category-header { font-size: 13px; letter-spacing: 4px; padding: 20px 16px; }
     .scroll-top { right: 24px; bottom: 140px; }
     .modal-btn-row { flex-wrap: nowrap; }
-    .bottom-chips { padding: 12px 20px; }
 }
 </style>
 </head>
@@ -582,8 +560,6 @@ body {
     </div>
 
     <button class="scroll-top" id="scrollTop" aria-label="Наверх">↑</button>
-
-    <div class="bottom-chips" id="bottomChips"></div>
 
     <div class="cart-bar" id="cartBar">
         <div class="cart-bar-info">
@@ -640,7 +616,6 @@ const db = getFirestore(app);
 
 const appDiv = document.getElementById('app');
 const searchInput = document.getElementById('searchInput');
-const bottomChips = document.getElementById('bottomChips');
 const categoryOrder = ["Фруктовые", "Ягодные", "Сливочные", "Овощные", "Эксперименты"];
 
 const cart = {};
@@ -797,16 +772,13 @@ function updateCartUI(pulseName) {
     const totalQty = Object.values(cart).reduce(function(s, i) { return s + i.qty; }, 0);
     const totalSum = Object.values(cart).reduce(function(s, i) { return s + (i.price || 0) * i.qty; }, 0);
     const bar = document.getElementById('cartBar');
-    const chips = document.getElementById('bottomChips');
     
     if (totalQty > 0) {
         bar.classList.add('visible');
-        chips.classList.add('hidden-by-cart');
         document.getElementById('cartBarCount').textContent = totalQty;
         document.getElementById('cartBarSum').textContent = totalSum > 0 ? '· ' + totalSum + ' ₽' : '';
     } else {
         bar.classList.remove('visible');
-        chips.classList.remove('hidden-by-cart');
     }
 
     renderCartItems();
@@ -963,7 +935,6 @@ onSnapshot(collection(db, "tinctures"),
         appDiv.innerHTML = '';
         Object.keys(cardElements).forEach(function(k) { delete cardElements[k]; });
         Object.keys(tinctureData).forEach(function(k) { delete tinctureData[k]; });
-        bottomChips.innerHTML = '';
 
         if (snapshot.empty) {
             appDiv.innerHTML = '<div class="loading">Пока нет данных...</div>';
@@ -1000,22 +971,6 @@ onSnapshot(collection(db, "tinctures"),
         const finalOrder = categoryOrder.slice();
         Object.keys(grouped).forEach(function(cat) {
             if (finalOrder.indexOf(cat) === -1) finalOrder.push(cat);
-        });
-
-        finalOrder.forEach(function(cat) {
-            if (!grouped[cat]) return;
-            const chip = document.createElement('button');
-            chip.className = 'chip';
-            chip.dataset.cat = cat;
-            chip.textContent = cat;
-            chip.addEventListener('click', function() {
-                const target = document.querySelector('.category-section[data-cat="' + cat + '"]');
-                if (!target) return;
-                const offset = 100;
-                const top = target.getBoundingClientRect().top + window.scrollY - offset;
-                window.scrollTo({ top: top, behavior: 'smooth' });
-            });
-            bottomChips.appendChild(chip);
         });
 
         function createCard(t) {
