@@ -108,44 +108,40 @@ body {
 }
 .horizontal-scroll::-webkit-scrollbar { display: none; }
 
+/* Стрелка: менее отчётливая, аккуратная */
 .scroll-arrow {
     position: absolute;
-    right: 8px;
+    right: 6px;
     top: 50%;
     transform: translateY(-50%);
-    width: 36px;
-    height: 36px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
-    border: 1px solid rgba(74, 124, 89, 0.25);
-    background: rgba(255, 255, 255, 0.94);
-    color: #4A7C59;
+    border: 1px solid rgba(74, 124, 89, 0.18);
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    color: rgba(74, 124, 89, 0.72);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 5;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
     opacity: 1;
     visibility: visible;
     padding: 0;
 }
-.scroll-arrow svg { width: 18px; height: 18px; display: block; }
+.scroll-arrow svg { width: 14px; height: 14px; display: block; }
 .scroll-arrow.hidden {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateY(-50%) translateX(8px);
+    transform: translateY(-50%) translateX(4px);
 }
 .scroll-arrow:active {
     transform: translateY(-50%) scale(0.92);
-}
-.scroll-arrow:not(.hidden) {
-    animation: arrowPulse 1.8s ease-out infinite;
-}
-@keyframes arrowPulse {
-    0%, 100% { box-shadow: 0 2px 10px rgba(0,0,0,0.12), 0 0 0 0 rgba(74,124,89,0.3); }
-    50% { box-shadow: 0 2px 10px rgba(0,0,0,0.12), 0 0 0 7px rgba(74,124,89,0); }
 }
 
 /* Горизонтальные карточки — описание видно полностью */
@@ -392,7 +388,19 @@ body {
     display: flex; align-items: center; gap: 10px;
     font-size: 14px; font-weight: 500;
 }
-.cart-bar-icon { font-size: 18px; display: inline-block; }
+.cart-bar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+.cart-bar-icon svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
 .cart-bar-sum { color: #cccccc; font-weight: 400; font-size: 13px; }
 .cart-bar-count {
     background: #ffffff; color: #2c2c2c; border-radius: 50%;
@@ -561,7 +569,7 @@ body {
     .category-header { font-size: 13px; letter-spacing: 4px; padding: 20px 16px; }
     .scroll-top { right: 24px; bottom: 140px; }
     .modal-btn-row { flex-wrap: nowrap; }
-    .scroll-arrow { right: 6px; }
+    .scroll-arrow { right: 4px; }
 }
 
 /* ===== НОВОГОДНЕЕ ОФОРМЛЕНИЕ: СНЕЖНЫЙ МИНИМАЛИЗМ + МЕРЦАЮЩАЯ ГИРЛЯНДА ===== */
@@ -684,7 +692,16 @@ body::after {
 
     <div class="cart-bar" id="cartBar">
         <div class="cart-bar-info">
-            <span class="cart-bar-icon">🎁</span>
+            <span class="cart-bar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                    <rect x="10" y="2" width="4" height="3" rx="1" fill="#d4af37"/>
+                    <path d="M12 5v2" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="12" cy="14.5" r="7.5" fill="#c0392b"/>
+                    <circle cx="12" cy="14.5" r="7.5" stroke="#a93226" stroke-width="0.5"/>
+                    <path d="M8.5 11.5c1-1.5 2.5-2 4-1.8" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+                    <path d="M5.5 14.5h13" stroke="#f1c40f" stroke-width="1" opacity="0.7"/>
+                </svg>
+            </span>
             <span class="cart-bar-count" id="cartBarCount">0</span>
             <span class="cart-bar-sum" id="cartBarSum"></span>
         </div>
@@ -832,10 +849,8 @@ function updateSingleScrollArrow(wrap) {
     const arrow = wrap.querySelector('.scroll-arrow');
     if (!scroller || !arrow) return;
     const maxScroll = scroller.scrollWidth - scroller.clientWidth;
-    const canScrollRight = maxScroll > 8;
-    const isAtStart = scroller.scrollLeft < 10;
-    const shouldShow = canScrollRight && isAtStart;
-    arrow.classList.toggle('hidden', !shouldShow);
+    const canScrollRight = (maxScroll - scroller.scrollLeft) > 8;
+    arrow.classList.toggle('hidden', !canScrollRight);
 }
 
 function updateAllScrollArrows() {
@@ -1218,10 +1233,11 @@ onSnapshot(collection(db, "tinctures"),
             arrowBtn.type = 'button';
             arrowBtn.className = 'scroll-arrow';
             arrowBtn.setAttribute('aria-label', 'Листать вправо');
-            arrowBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+            arrowBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
             arrowBtn.addEventListener('click', function(e) {
                 e.stopPropagation();
                 hScroll.scrollBy({ left: Math.max(180, hScroll.clientWidth * 0.75), behavior: 'smooth' });
+                setTimeout(function() { updateSingleScrollArrow(hWrap); }, 380);
             });
 
             hScroll.addEventListener('scroll', function() {
