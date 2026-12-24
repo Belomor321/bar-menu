@@ -179,37 +179,6 @@ body {
     box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 
-/* Гирлянда на актуальных горизонтальных плашках */
-.h-scroll-card.available {
-    padding-top: 27px;
-}
-.h-scroll-card.available::before {
-    content: "";
-    position: absolute;
-    top: 2px;
-    left: 8px;
-    right: 8px;
-    height: 25px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 32'%3E%3Cpath d='M2 5 C 18 14, 30 16, 44 11 C 52 8, 56 8, 64 12 C 78 19, 90 19, 104 14 C 112 11, 120 10, 130 13 C 140 16, 150 13, 158 6' fill='none' stroke='%233a2f27' stroke-width='1.7' stroke-linecap='round'/%3E%3Cg transform='translate(26,12.5) rotate(22)'%3E%3Crect x='-3' y='-1' width='6' height='4' rx='1' fill='%236b4122'/%3E%3Cpath d='M -2.5 3 C -5.5 7, -6.5 12, -3.5 15.5 C -1.5 18, 1.5 18, 3.5 15.5 C 6.5 12, 5.5 7, 2.5 3 Z' fill='%23f7d038' stroke='%23946f08' stroke-width='0.5'/%3E%3Cellipse cx='-1.8' cy='9' rx='1.2' ry='2.5' transform='rotate(-15 -1.8 9)' fill='%23ffffff' opacity='0.68'/%3E%3C/g%3E%3Cg transform='translate(48,8.5) rotate(138)'%3E%3Crect x='-2.5' y='-1' width='5' height='3.5' rx='1' fill='%236b4122'/%3E%3Cpath d='M -2 2.5 C -4.5 6, -5 9.5, -2.8 12.5 C -1.2 14.5, 1.2 14.5, 2.8 12.5 C 5 9.5, 4.5 6, 2 2.5 Z' fill='%23f69229' stroke='%239b4a05' stroke-width='0.5'/%3E%3Cellipse cx='-1.4' cy='7.5' rx='1' ry='2' fill='%23ffffff' opacity='0.65'/%3E%3C/g%3E%3Cg transform='translate(78,17.5) rotate(2)'%3E%3Crect x='-3' y='-1' width='6' height='4' rx='1' fill='%236b4122'/%3E%3Cpath d='M -2.5 3 C -5.5 7, -6.5 12, -3.5 15.5 C -1.5 18, 1.5 18, 3.5 15.5 C 6.5 12, 5.5 7, 2.5 3 Z' fill='%23e53935' stroke='%238e1c19' stroke-width='0.5'/%3E%3Cellipse cx='-1.8' cy='9' rx='1.2' ry='2.5' transform='rotate(-15 -1.8 9)' fill='%23ffffff' opacity='0.68'/%3E%3C/g%3E%3Cg transform='translate(112,12) rotate(-12)'%3E%3Crect x='-3' y='-1' width='6' height='4' rx='1' fill='%236b4122'/%3E%3Cpath d='M -2.5 3 C -5.5 7, -6.5 12, -3.5 15.5 C -1.5 18, 1.5 18, 3.5 15.5 C 6.5 12, 5.5 7, 2.5 3 Z' fill='%2343a047' stroke='%231b5e20' stroke-width='0.5'/%3E%3Cellipse cx='-1.8' cy='9' rx='1.2' ry='2.5' transform='rotate(-15 -1.8 9)' fill='%23ffffff' opacity='0.68'/%3E%3C/g%3E%3Cg transform='translate(142,12.5) rotate(-24)'%3E%3Crect x='-3' y='-1' width='6' height='4' rx='1' fill='%236b4122'/%3E%3Cpath d='M -2.5 3 C -5.5 7, -6.5 12, -3.5 15.5 C -1.5 18, 1.5 18, 3.5 15.5 C 6.5 12, 5.5 7, 2.5 3 Z' fill='%2329b6f6' stroke='%23015687' stroke-width='0.5'/%3E%3Cellipse cx='-1.8' cy='9' rx='1.2' ry='2.5' transform='rotate(-15 -1.8 9)' fill='%23ffffff' opacity='0.68'/%3E%3C/g%3E%3Ccircle cx='38' cy='13' r='0.9' fill='%23ffffff' opacity='0.9'/%3E%3Ccircle cx='94' cy='16' r='0.8' fill='%23ffffff' opacity='0.85'/%3E%3Ccircle cx='127' cy='12' r='0.9' fill='%23ffffff' opacity='0.9'/%3E%3C/svg%3E") no-repeat center top / contain;
-    pointer-events: none;
-    z-index: 2;
-    filter: drop-shadow(0 1px 2px rgba(74, 124, 89, 0.12));
-    animation: cardGarlandPulse 3.2s ease-in-out infinite;
-}
-
-/* Разные фазы мерцания у соседних плашек */
-.h-scroll-card.available:nth-child(2n)::before {
-    animation-delay: -1.1s;
-}
-.h-scroll-card.available:nth-child(3n)::before {
-    animation-delay: -2.1s;
-}
-
-@keyframes cardGarlandPulse {
-    0%, 100% { opacity: 0.88; filter: drop-shadow(0 1px 2px rgba(74, 124, 89, 0.12)); }
-    50% { opacity: 1; filter: drop-shadow(0 1px 4px rgba(247, 208, 56, 0.42)); }
-}
-
 .h-scroll-card .h-body {
     display: flex;
     flex-direction: column;
@@ -218,6 +187,8 @@ body {
     flex-grow: 1;
     gap: 4px;
     padding: 2px 0 4px 0;
+    position: relative;
+    z-index: 1;
 }
 
 .h-scroll-card .h-name {
@@ -234,7 +205,7 @@ body {
 }
 .h-scroll-card .h-description {
     font-size: 12px;
-    color: #888888;
+    color: #7a7a7a;
     line-height: 1.35;
     font-style: normal;
     word-break: break-word;
@@ -254,6 +225,8 @@ body {
     align-items: center;
     justify-content: center;
     padding-top: 6px;
+    position: relative;
+    z-index: 1;
 }
 .h-scroll-card .h-counter {
     display: none;
@@ -263,6 +236,8 @@ body {
     min-height: 30px;
     padding-top: 6px;
     border-top: 1px solid transparent;
+    position: relative;
+    z-index: 1;
 }
 .h-scroll-card.selected .h-price { display: none; }
 .h-scroll-card.selected .h-counter { display: flex; border-top-color: #f0f0f0; }
@@ -316,27 +291,59 @@ body {
     gap: 2px; cursor: pointer; position: relative;
     transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     box-shadow: 0 2px 8px rgba(74, 124, 89, 0.08);
+    overflow: hidden;
 }
 .card:active { transform: scale(0.985); background: #fafafa; }
 .card.unavailable { background: #fafafa; cursor: default; opacity: 0.55; box-shadow: none; }
 .card.selected { border-color: #2c2c2c; background: #fcfcfc; }
 
-/* Гирлянда на актуальных обычных плашках */
+/* ===== ФОНОВЫЕ НОВОГОДНИЕ ИГРУШКИ И АТРИБУТЫ НА АКТУАЛЬНЫХ ПЛАШКАХ ===== */
+.h-scroll-card.available,
 .card.available {
-    padding-top: 29px;
+    overflow: hidden;
+    background-color: #fffefb;
+    background-image: linear-gradient(180deg, #fffef9 0%, #ffffff 58%, #f7fbf8 100%);
+    border-color: rgba(74, 124, 89, 0.16);
 }
+
+.h-scroll-card.available::before,
 .card.available::before {
     content: "";
     position: absolute;
-    top: 3px;
-    left: 14px;
-    right: 14px;
-    height: 24px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 32'%3E%3Cpath d='M2 5 C 18 14, 30 16, 44 11 C 52 8, 56 8, 64 12 C 78 19, 90 19, 104 14 C 112 11, 120 10, 130 13 C 140 16, 150 13, 158 6' fill='none' stroke='%233a2f27' stroke-width='1.7' stroke-linecap='round'/%3E%3Cg transform='translate(26,12.5) rotate(22)'%3E%3Crect x='-3' y='-1' width='6' height='4' rx='1' fill='%236b4122'/%3E%3Cpath d='M -2.5 3 C -5.5 7, -6.5 12, -3.5 15.5 C -1.5 18, 1.5 18, 3.5 15.5 C 6.5 12, 5.5 7, 2.5 3 Z' fill='%23f7d038' stroke='%23946f08' stroke-width='0.5'/%3E%3Cellipse cx='-1.8' cy='9' rx='1.2' ry='2.5' transform='rotate(-15 -1.8 9)' fill='%23ffffff' opacity='0.68'/%3E%3C/g%3E%3Cg transform='translate(48,8.5) rotate(138)'%3E%3Crect x='-2.5' y='-1' width='5' height='3.5' rx='1' fill='%236b4122'/%3E%3Cpath d='M -2 2.5 C -4.5 6, -5 9.5, -2.8 12.5 C -1.2 14.5, 1.2 14.5, 2.8 12.5 C 5 9.5, 4.5 6, 2 2.5 Z' fill='%23f69229' stroke='%239b4a05' stroke-width='0.5'/%3E%3Cellipse cx='-1.4' cy='7.5' rx='1' ry='2' fill='%23ffffff' opacity='0.65'/%3E%3C/g%3E%3Cg transform='translate(78,17.5) rotate(2)'%3E%3Crect x='-3' y='-1' width='6' height='4' rx='1' fill='%236b4122'/%3E%3Cpath d='M -2.5 3 C -5.5 7, -6.5 12, -3.5 15.5 C -1.5 18, 1.5 18, 3.5 15.5 C 6.5 12, 5.5 7, 2.5 3 Z' fill='%23e53935' stroke='%238e1c19' stroke-width='0.5'/%3E%3Cellipse cx='-1.8' cy='9' rx='1.2' ry='2.5' transform='rotate(-15 -1.8 9)' fill='%23ffffff' opacity='0.68'/%3E%3C/g%3E%3Cg transform='translate(112,12) rotate(-12)'%3E%3Crect x='-3' y='-1' width='6' height='4' rx='1' fill='%236b4122'/%3E%3Cpath d='M -2.5 3 C -5.5 7, -6.5 12, -3.5 15.5 C -1.5 18, 1.5 18, 3.5 15.5 C 6.5 12, 5.5 7, 2.5 3 Z' fill='%2343a047' stroke='%231b5e20' stroke-width='0.5'/%3E%3Cellipse cx='-1.8' cy='9' rx='1.2' ry='2.5' transform='rotate(-15 -1.8 9)' fill='%23ffffff' opacity='0.68'/%3E%3C/g%3E%3Cg transform='translate(142,12.5) rotate(-24)'%3E%3Crect x='-3' y='-1' width='6' height='4' rx='1' fill='%236b4122'/%3E%3Cpath d='M -2.5 3 C -5.5 7, -6.5 12, -3.5 15.5 C -1.5 18, 1.5 18, 3.5 15.5 C 6.5 12, 5.5 7, 2.5 3 Z' fill='%2329b6f6' stroke='%23015687' stroke-width='0.5'/%3E%3Cellipse cx='-1.8' cy='9' rx='1.2' ry='2.5' transform='rotate(-15 -1.8 9)' fill='%23ffffff' opacity='0.68'/%3E%3C/g%3E%3Ccircle cx='38' cy='13' r='0.9' fill='%23ffffff' opacity='0.9'/%3E%3Ccircle cx='94' cy='16' r='0.8' fill='%23ffffff' opacity='0.85'/%3E%3Ccircle cx='127' cy='12' r='0.9' fill='%23ffffff' opacity='0.9'/%3E%3C/svg%3E") no-repeat center top / contain;
+    inset: 0;
+    border-radius: inherit;
     pointer-events: none;
-    z-index: 2;
-    filter: drop-shadow(0 1px 2px rgba(74, 124, 89, 0.12));
-    animation: cardGarlandPulse 3.2s ease-in-out infinite;
+    z-index: 0;
+    background-image:
+        /* 1. Еловая веточка с красным и золотым шарами — правый верхний угол */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cpath d='M96 6 C 72 8, 52 16, 34 34' fill='none' stroke='%234A7C59' stroke-width='2' stroke-linecap='round' opacity='0.55'/%3E%3Cpath d='M72 10 L 60 18 M 62 13 L 50 26 M 80 9 L 68 20 M 48 22 L 36 26 M 50 28 L 38 38 M 56 20 L 44 18' fill='none' stroke='%234A7C59' stroke-width='1.6' stroke-linecap='round' opacity='0.48'/%3E%3Cpath d='M68 14 L 62 19 M 54 24 L 46 30' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' opacity='0.95'/%3E%3Cline x1='76' y1='12' x2='76' y2='24' stroke='%23b99a5b' stroke-width='1' opacity='0.6'/%3E%3Cellipse cx='76' cy='33' rx='7.5' ry='8.5' fill='%23d94b43' opacity='0.42'/%3E%3Crect x='73.5' y='23.5' width='5' height='3.2' rx='1' fill='%23c49e4f' opacity='0.55'/%3E%3Cellipse cx='73.8' cy='30' rx='1.8' ry='3' fill='%23ffffff' opacity='0.55'/%3E%3Cline x1='52' y1='22' x2='52' y2='35' stroke='%23b99a5b' stroke-width='1' opacity='0.55'/%3E%3Cellipse cx='52' cy='42' rx='6.2' ry='7' fill='%23f0b93a' opacity='0.45'/%3E%3Crect x='50' y='34' width='4' height='2.8' rx='0.8' fill='%23c49e4f' opacity='0.55'/%3E%3Cellipse cx='50.2' cy='39.5' rx='1.5' ry='2.4' fill='%23ffffff' opacity='0.55'/%3E%3Ccircle cx='88' cy='24' r='1.4' fill='%23ffffff' opacity='0.9'/%3E%3Ccircle cx='38' cy='43' r='1.2' fill='%23ffffff' opacity='0.85'/%3E%3C/svg%3E"),
+        /* 2. Висящая игрушка и звёздочка — левый верхний угол */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cline x1='22' y1='2' x2='22' y2='17' stroke='%23b99a5b' stroke-width='1.2' opacity='0.55'/%3E%3Cellipse cx='22' cy='28' rx='8' ry='9.5' fill='%234fa3c7' opacity='0.36'/%3E%3Crect x='19.5' y='17.5' width='5' height='3.5' rx='1' fill='%23c49e4f' opacity='0.55'/%3E%3Cellipse cx='19' cy='25' rx='2' ry='3.5' fill='%23ffffff' opacity='0.55'/%3E%3Cpath d='M44 36 L 46 41 L 51 41.5 L 47.2 45 L 48.2 50 L 44 47.4 L 39.8 50 L 40.8 45 L 37 41.5 L 42 41 Z' fill='%23f0b93a' opacity='0.42'/%3E%3Ccircle cx='45' cy='59' r='1.5' fill='%23d94b43' opacity='0.4'/%3E%3Ccircle cx='14' cy='53' r='1.4' fill='%23ffffff' opacity='0.85'/%3E%3C/svg%3E"),
+        /* 3. Подарок с бантом и конфета — левый нижний угол */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 82'%3E%3Crect x='16' y='36' width='38' height='30' rx='3' fill='%23edf6f0' stroke='%234A7C59' stroke-width='1.5' opacity='0.42'/%3E%3Crect x='13' y='31' width='44' height='9' rx='2' fill='%234A7C59' opacity='0.34'/%3E%3Crect x='31' y='31' width='6.5' height='35' fill='%23d94b43' opacity='0.36'/%3E%3Crect x='13' y='38' width='44' height='5' fill='%23d94b43' opacity='0.32'/%3E%3Cpath d='M34 31 C 26 19, 18 23, 24 31 C 28 36, 32 34, 34 31 Z' fill='%23d94b43' opacity='0.42'/%3E%3Cpath d='M34 31 C 42 19, 50 23, 44 31 C 40 36, 36 34, 34 31 Z' fill='%23d94b43' opacity='0.42'/%3E%3Ccircle cx='34' cy='31' r='2.5' fill='%23f0b93a' opacity='0.5'/%3E%3Cpath d='M68 64 C 68 50, 82 49, 82 61 L 82 68' fill='none' stroke='%23d94b43' stroke-width='4.5' stroke-linecap='round' opacity='0.34'/%3E%3Cpath d='M68 64 C 68 50, 82 49, 82 61 L 82 68' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-dasharray='3 4' stroke-linecap='round' opacity='0.7'/%3E%3Ccircle cx='66' cy='37' r='1.5' fill='%23ffffff' opacity='0.9'/%3E%3C/svg%3E"),
+        /* 4. Золотой колокольчик с бантом — правый нижний угол */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 72'%3E%3Cpath d='M24 56 C 20 44, 26 30, 38 28 C 50 30, 56 44, 52 56 C 48 60, 28 60, 24 56 Z' fill='%23f0b93a' opacity='0.38'/%3E%3Cpath d='M22 56 Q 38 61 54 56' fill='none' stroke='%23c49e4f' stroke-width='2' stroke-linecap='round' opacity='0.45'/%3E%3Ccircle cx='38' cy='61' r='3.2' fill='%23c49e4f' opacity='0.45'/%3E%3Crect x='34.5' y='24' width='7' height='4' rx='1.5' fill='%234A7C59' opacity='0.45'/%3E%3Cpath d='M38 24 C 32 14, 25 18, 31 25 Z' fill='%23d94b43' opacity='0.36'/%3E%3Cpath d='M38 24 C 44 14, 51 18, 45 25 Z' fill='%23d94b43' opacity='0.36'/%3E%3Cellipse cx='32' cy='41' rx='2.2' ry='5' transform='rotate(-14 32 41)' fill='%23ffffff' opacity='0.45'/%3E%3Ccircle cx='58' cy='28' r='1.5' fill='%23ffffff' opacity='0.85'/%3E%3C/svg%3E"),
+        /* 5. Едва заметный снежный узор по центру */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg stroke='%234A7C59' stroke-width='1.5' stroke-linecap='round' opacity='0.09'%3E%3Cpath d='M40 10v60M10 40h60M19 19l42 42M61 19L19 61'/%3E%3Cpath d='M40 20l-5-5M40 20l5-5M40 60l-5 5M40 60l5 5M20 40l-5-5M20 40l-5 5M60 40l5-5M60 40l5 5'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position:
+        right -8px top -6px,
+        left 4px top 2px,
+        left -6px bottom -6px,
+        right 2px bottom -2px,
+        center center;
+    background-size:
+        88px auto,
+        46px auto,
+        78px auto,
+        58px auto,
+        76px auto;
+}
+
+.h-scroll-card.available > *,
+.card.available > * {
+    position: relative;
+    z-index: 1;
 }
 
 .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
@@ -350,7 +357,7 @@ body {
 }
 .card.unavailable .price { color: #999999; }
 .card .description {
-    font-size: 12px; color: #888888; line-height: 1.35;
+    font-size: 12px; color: #7a7a7a; line-height: 1.35;
     word-break: break-word; margin-top: 2px;
     display: block; overflow: visible;
 }
@@ -606,15 +613,12 @@ body {
         padding: 12px 0 20px 0;
     }
     .h-scroll-card { width: 190px; }
-    .h-scroll-card.available { padding-top: 29px; }
     .cards {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
         gap: 12px;
     }
     .card { padding: 18px; border-radius: 16px; }
-    .card.available { padding-top: 32px; }
-    .card.available::before { height: 26px; top: 4px; }
     .card .name { font-size: 16px; }
     .card .price { font-size: 16px; }
     .card .description { font-size: 13px; }
@@ -622,9 +626,24 @@ body {
     .scroll-top { right: 24px; bottom: 140px; }
     .modal-btn-row { flex-wrap: nowrap; }
     .scroll-arrow { right: 4px; }
+    .h-scroll-card.available::before,
+    .card.available::before {
+        background-size:
+            104px auto,
+            54px auto,
+            92px auto,
+            68px auto,
+            92px auto;
+        background-position:
+            right -8px top -6px,
+            left 6px top 4px,
+            left -6px bottom -8px,
+            right 4px bottom -2px,
+            center center;
+    }
 }
 
-/* ===== НОВОГОДНЕЕ ОФОРМЛЕНИЕ ===== */
+/* ===== НОВОГОДНЕЕ ОФОРМЛЕНИЕ ШАПКИ ===== */
 
 .logo-wrap {
     background: linear-gradient(180deg, #f2f8f4 0%, #ffffff 100%);
@@ -634,7 +653,6 @@ body {
     position: relative;
 }
 
-/* Гирлянда-петля по мотивам референса */
 .garland-svg {
     display: block;
     width: calc(100% + 16px);
@@ -658,7 +676,6 @@ body {
     50% { opacity: 0.52; }
 }
 
-/* Белая SVG-снежинка перед названием категории */
 .category-header .header-left::before {
     content: "";
     display: inline-block;
@@ -669,7 +686,6 @@ body {
     opacity: 0.9;
 }
 
-/* Декоративная снежинка в правом верхнем углу */
 body::after {
     content: "";
     position: fixed;
@@ -702,7 +718,6 @@ body::after {
         <br>
         <button class="share-btn" id="shareBtn">Поделиться меню</button>
 
-        <!-- Гирлянда-петля с глянцевыми каплевидными лампочками -->
         <svg class="garland-svg" viewBox="0 0 800 128" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
             <defs>
                 <radialGradient id="g-yellow" cx="35%" cy="28%" r="75%">
