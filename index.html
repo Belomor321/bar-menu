@@ -13,7 +13,11 @@ body {
     -webkit-font-smoothing: antialiased; padding-bottom: 110px;
 }
 
-.logo-wrap { text-align: center; padding: 16px 12px 8px 12px; }
+.logo-wrap {
+    text-align: center;
+    padding: 16px 12px 10px 12px;
+    position: relative;
+}
 .logo-wrap .logo { height: 90px; width: auto; display: inline-block; }
 
 .share-btn {
@@ -37,10 +41,7 @@ body {
 }
 .hint strong { color: #1a1a1a; font-weight: 700; }
 .hint em { font-style: normal; color: #2c2c2c; font-weight: 500; }
-.hint .hint-line {
-    display: block;
-    margin-bottom: 8px;
-}
+.hint .hint-line { display: block; margin-bottom: 8px; }
 .hint .hint-line:last-child { margin-bottom: 0; }
 
 .search-row {
@@ -73,7 +74,7 @@ body {
     user-select: none; -webkit-user-select: none;
 }
 .category-header .header-left {
-    display: flex; align-items: center; gap: 12px;
+    display: flex; align-items: center; gap: 10px;
     flex-grow: 1;
 }
 .category-header .show-all-label {
@@ -89,37 +90,98 @@ body {
 }
 .category-section.collapsed .category-header .arrow { transform: rotate(-90deg); }
 
+/* Обёртка горизонтальной прокрутки + стрелка-указатель */
+.h-scroll-wrap {
+    position: relative;
+    margin: 0 -12px;
+}
+.category-section:not(.collapsed) .h-scroll-wrap { display: none; }
+
 .horizontal-scroll {
     display: flex; gap: 10px;
     overflow-x: auto;
     padding: 12px 12px 20px 12px;
-    margin: 0 -12px;
+    margin: 0;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     align-items: stretch;
 }
 .horizontal-scroll::-webkit-scrollbar { display: none; }
 
+.scroll-arrow {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(74, 124, 89, 0.25);
+    background: rgba(255, 255, 255, 0.94);
+    color: #4A7C59;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    opacity: 1;
+    visibility: visible;
+    padding: 0;
+}
+.scroll-arrow svg { width: 18px; height: 18px; display: block; }
+.scroll-arrow.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-50%) translateX(8px);
+}
+.scroll-arrow:active {
+    transform: translateY(-50%) scale(0.92);
+}
+.scroll-arrow:not(.hidden) {
+    animation: arrowPulse 1.8s ease-out infinite;
+}
+@keyframes arrowPulse {
+    0%, 100% { box-shadow: 0 2px 10px rgba(0,0,0,0.12), 0 0 0 0 rgba(74,124,89,0.3); }
+    50% { box-shadow: 0 2px 10px rgba(0,0,0,0.12), 0 0 0 7px rgba(74,124,89,0); }
+}
+
+/* Горизонтальные карточки — описание видно полностью */
 .h-scroll-card {
     flex-shrink: 0;
-    width: 170px;
+    width: 172px;
     background: #ffffff;
     border: 1px solid #f0f0f0;
     border-radius: 16px;
-    padding: 16px 14px 14px 14px;
+    padding: 14px 12px 12px 12px;
     display: flex;
     flex-direction: column;
     cursor: pointer;
     transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     position: relative;
-    min-height: 190px;
     height: auto;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    min-height: 136px;
+    box-shadow: 0 2px 8px rgba(74, 124, 89, 0.08);
     text-align: center;
 }
-.h-scroll-card:active { transform: scale(0.98); background: #fafafa; border-color: #e5e5e5; }
-.h-scroll-card.unavailable { background: #fafafa; cursor: default; opacity: 0.45; box-shadow: none; }
-.h-scroll-card.selected { border-color: #2c2c2c; background: #fcfcfc; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.h-scroll-card:active {
+    transform: scale(0.98);
+    background: #fafafa;
+    border-color: #e5e5e5;
+}
+.h-scroll-card.unavailable {
+    background: #fafafa;
+    cursor: default;
+    opacity: 0.45;
+    box-shadow: none;
+}
+.h-scroll-card.selected {
+    border-color: #2c2c2c;
+    background: #fcfcfc;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
 
 .h-scroll-card .h-body {
     display: flex;
@@ -127,8 +189,8 @@ body {
     justify-content: center;
     align-items: center;
     flex-grow: 1;
-    gap: 6px;
-    min-height: 0;
+    gap: 4px;
+    padding: 2px 0 4px 0;
 }
 
 .h-scroll-card .h-name {
@@ -138,44 +200,41 @@ body {
     line-height: 1.25;
     letter-spacing: 0.1px;
     word-break: break-word;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    display: block;
+    overflow: visible;
     text-align: center;
     width: 100%;
 }
 .h-scroll-card .h-description {
     font-size: 12px;
-    color: #999999;
-    line-height: 1.4;
+    color: #888888;
+    line-height: 1.35;
     font-style: normal;
     word-break: break-word;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    display: block;
+    overflow: visible;
     text-align: center;
     width: 100%;
+    margin-top: 2px;
 }
 .h-scroll-card .h-price {
     font-size: 16px;
     font-weight: 700;
     color: #1a1a1a;
     letter-spacing: 0.2px;
-    min-height: 40px;
+    min-height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding-top: 8px;
+    padding-top: 6px;
 }
 .h-scroll-card .h-counter {
     display: none;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    min-height: 40px;
-    padding-top: 8px;
+    min-height: 30px;
+    padding-top: 6px;
     border-top: 1px solid transparent;
 }
 .h-scroll-card.selected .h-price { display: none; }
@@ -185,27 +244,43 @@ body {
 
 .show-all-card {
     flex-shrink: 0;
-    width: 140px;
-    background: #fafafa;
-    border: 1px dashed #d5d5d5;
+    width: 136px;
+    background: #f8fbf9;
+    border: 1px dashed #c8e6c9;
     border-radius: 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 16px 12px;
+    padding: 14px 10px;
     cursor: pointer;
     text-align: center;
     transition: all 0.2s ease;
     gap: 8px;
-    min-height: 190px;
+    height: auto;
+    min-height: 136px;
 }
-.show-all-card:active { transform: scale(0.97); background: #f0f0f0; border-color: #bbbbbb; }
-.show-all-card .all-icon { font-size: 22px; color: #999999; line-height: 1; }
-.show-all-card .all-text { font-size: 12px; color: #666666; font-weight: 500; line-height: 1.35; }
+.show-all-card:active {
+    transform: scale(0.97);
+    background: #f0f0f0;
+    border-color: #bbbbbb;
+}
+.show-all-card .all-icon {
+    font-size: 22px;
+    color: #4A7C59;
+    line-height: 1;
+}
+.show-all-card .all-text {
+    font-size: 12px;
+    color: #666666;
+    font-weight: 500;
+    line-height: 1.35;
+}
 
-.cards { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 24px 0; }
-.category-section:not(.collapsed) .horizontal-scroll { display: none; }
+.cards {
+    display: flex; flex-direction: column; gap: 8px;
+    margin: 12px 0 24px 0;
+}
 .category-section.collapsed .cards { display: none; }
 
 .card {
@@ -213,23 +288,40 @@ body {
     padding: 14px 14px 12px 14px; display: flex; flex-direction: column;
     gap: 2px; cursor: pointer; position: relative;
     transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    box-shadow: 0 2px 8px rgba(74, 124, 89, 0.08);
 }
 .card:active { transform: scale(0.985); background: #fafafa; }
-.card.unavailable { background: #fafafa; cursor: default; opacity: 0.55; }
+.card.unavailable { background: #fafafa; cursor: default; opacity: 0.55; box-shadow: none; }
 .card.selected { border-color: #2c2c2c; background: #fcfcfc; }
 
 .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.card .name { font-size: 15px; font-weight: 600; color: #2c2c2c; line-height: 1.25; word-break: break-word; }
-.card .price { font-size: 15px; font-weight: 600; color: #2c2c2c; white-space: nowrap; flex-shrink: 0; }
+.card .name {
+    font-size: 15px; font-weight: 600; color: #2c2c2c;
+    line-height: 1.25; word-break: break-word;
+}
+.card .price {
+    font-size: 15px; font-weight: 600; color: #2c2c2c;
+    white-space: nowrap; flex-shrink: 0;
+}
 .card.unavailable .price { color: #999999; }
-.card .description { font-size: 12px; color: #999999; line-height: 1.35; word-break: break-word; margin-top: 2px; }
-.card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 10px; min-height: 30px; }
+.card .description {
+    font-size: 12px; color: #888888; line-height: 1.35;
+    word-break: break-word; margin-top: 2px;
+    display: block; overflow: visible;
+}
+.card-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 10px; gap: 10px; min-height: 30px;
+}
 .card .status {
     font-size: 11px; color: #999999; display: flex;
     align-items: center; gap: 6px;
     letter-spacing: 0.3px; text-transform: uppercase; font-weight: 500;
 }
-.card .status .dot { width: 6px; height: 6px; border-radius: 50%; background: #2ecc71; display: inline-block; flex-shrink: 0; }
+.card .status .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #2ecc71; display: inline-block; flex-shrink: 0;
+}
 .card.unavailable .status .dot { background: #cccccc; }
 
 .card-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
@@ -242,16 +334,32 @@ body {
     font-family: inherit;
 }
 .qty-btn:active { transform: scale(0.88); background: #f0f0f0; }
-.qty-btn.plus-only { width: auto; padding: 0 16px; height: 30px; border-radius: 15px; font-size: 13px; font-weight: 600; }
-.qty-value { font-size: 14px; font-weight: 600; min-width: 20px; text-align: center; color: #2c2c2c; }
+.qty-btn.plus-only {
+    width: auto; padding: 0 16px; height: 30px;
+    border-radius: 15px; font-size: 13px; font-weight: 600;
+}
+.qty-value {
+    font-size: 14px; font-weight: 600; min-width: 20px;
+    text-align: center; color: #2c2c2c;
+}
 .qty-value.pulse { animation: pop 0.3s ease; }
-@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+}
 
-.loading { text-align: center; font-size: 14px; padding: 40px 20px; color: #999999; }
+.loading {
+    text-align: center; font-size: 14px;
+    padding: 40px 20px; color: #999999;
+}
 
 .fly-glass {
-    position: fixed; font-size: 30px; line-height: 1;
-    pointer-events: none; z-index: 500;
+    position: fixed;
+    font-size: 30px;
+    line-height: 1;
+    pointer-events: none;
+    z-index: 500;
     transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
     will-change: transform, opacity;
 }
@@ -280,7 +388,10 @@ body {
     transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
 }
 .cart-bar.visible { transform: translateY(0); }
-.cart-bar-info { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; }
+.cart-bar-info {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 500;
+}
 .cart-bar-icon { font-size: 18px; display: inline-block; }
 .cart-bar-sum { color: #cccccc; font-weight: 400; font-size: 13px; }
 .cart-bar-count {
@@ -309,7 +420,10 @@ body {
     overflow-y: auto;
     animation: slideUp 0.28s cubic-bezier(0.32, 0.72, 0, 1);
 }
-@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
 .modal-header {
     display: flex; justify-content: space-between; align-items: center;
     margin-bottom: 16px; padding-bottom: 14px;
@@ -322,13 +436,24 @@ body {
     width: 30px; height: 30px;
     display: flex; align-items: center; justify-content: center;
 }
-.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f5f5f5; gap: 12px; }
+.cart-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0; border-bottom: 1px solid #f5f5f5; gap: 12px;
+}
 .cart-item:last-child { border-bottom: none; }
 .cart-item-info { flex-grow: 1; min-width: 0; }
-.cart-item-name { font-size: 14px; font-weight: 500; color: #2c2c2c; word-break: break-word; }
+.cart-item-name {
+    font-size: 14px; font-weight: 500; color: #2c2c2c;
+    word-break: break-word;
+}
 .cart-item-price { font-size: 12px; color: #888888; margin-top: 2px; }
-.cart-item-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.cart-item-qty { font-size: 14px; font-weight: 600; min-width: 22px; text-align: center; }
+.cart-item-controls {
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+}
+.cart-item-qty {
+    font-size: 14px; font-weight: 600;
+    min-width: 22px; text-align: center;
+}
 .cart-item-btn {
     width: 28px; height: 28px; border-radius: 50%;
     border: 1px solid #dddddd; background: #ffffff;
@@ -357,7 +482,10 @@ body {
 .modal-btn-close:active { background: #444444; }
 .modal-btn-show { background: #a8c9b0; color: #1f3a26; }
 .modal-btn-show:active { background: #8fb89a; }
-.cart-empty { text-align: center; color: #999999; font-size: 14px; padding: 40px 0; }
+.cart-empty {
+    text-align: center; color: #999999;
+    font-size: 14px; padding: 40px 0;
+}
 
 .barmen-modal {
     background: #ffffff; width: 100%; max-width: 600px;
@@ -366,13 +494,29 @@ body {
     padding-bottom: max(24px, env(safe-area-inset-bottom));
     animation: slideUp 0.28s cubic-bezier(0.32, 0.72, 0, 1);
 }
-.barmen-title { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; color: #999999; text-align: center; margin-bottom: 20px; }
-.barmen-list { font-family: 'Courier New', monospace; font-size: 20px; line-height: 1.6; color: #2c2c2c; }
-.barmen-item { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px dashed #eeeeee; }
+.barmen-title {
+    font-size: 14px; text-transform: uppercase;
+    letter-spacing: 2px; color: #999999;
+    text-align: center; margin-bottom: 20px;
+}
+.barmen-list {
+    font-family: 'Courier New', monospace;
+    font-size: 20px; line-height: 1.6; color: #2c2c2c;
+}
+.barmen-item {
+    display: flex; justify-content: space-between;
+    align-items: baseline; padding: 8px 0;
+    border-bottom: 1px dashed #eeeeee;
+}
 .barmen-item:last-child { border-bottom: none; }
 .barmen-item-name { font-weight: 600; }
 .barmen-item-qty { font-size: 24px; font-weight: 700; color: #2c2c2c; }
-.barmen-total { margin-top: 20px; padding-top: 16px; border-top: 2px solid #2c2c2c; display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; }
+.barmen-total {
+    margin-top: 20px; padding-top: 16px;
+    border-top: 2px solid #2c2c2c;
+    display: flex; justify-content: space-between;
+    font-size: 20px; font-weight: 700;
+}
 .barmen-btn {
     margin-top: 24px; width: 100%; padding: 16px;
     border-radius: 12px; border: none;
@@ -395,13 +539,21 @@ body {
 .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 @media (min-width: 700px) {
-    .logo-wrap { padding: 24px 20px 12px 20px; }
+    .logo-wrap { padding: 20px 20px 12px 20px; }
     .logo-wrap .logo { height: 120px; }
     .search-row { padding: 10px 20px; }
     .category-section { padding: 0 20px; max-width: 1100px; margin: 0 auto; }
-    .horizontal-scroll { margin: 0; padding-left: 0; padding-right: 0; }
+    .h-scroll-wrap { margin: 0; }
+    .horizontal-scroll {
+        margin: 0;
+        padding: 12px 0 20px 0;
+    }
     .h-scroll-card { width: 190px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 12px;
+    }
     .card { padding: 18px; border-radius: 16px; }
     .card .name { font-size: 16px; }
     .card .price { font-size: 16px; }
@@ -409,39 +561,67 @@ body {
     .category-header { font-size: 13px; letter-spacing: 4px; padding: 20px 16px; }
     .scroll-top { right: 24px; bottom: 140px; }
     .modal-btn-row { flex-wrap: nowrap; }
+    .scroll-arrow { right: 6px; }
 }
 
-/* ===== НОВОГОДНЕЕ ОФОРМЛЕНИЕ: ИСПРАВЛЕННАЯ ВЕРСИЯ ===== */
+/* ===== НОВОГОДНЕЕ ОФОРМЛЕНИЕ: СНЕЖНЫЙ МИНИМАЛИЗМ + МЕРЦАЮЩАЯ ГИРЛЯНДА ===== */
 
 .logo-wrap {
     background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);
     border-radius: 0 0 20px 20px;
-    margin-bottom: 4px;
+    margin-bottom: 14px;
+    padding: 12px 12px 22px 12px;
     position: relative;
-    padding: 12px 12px 18px 12px;
 }
-.logo-wrap::after { content: none; display: none; }
 
-.logo-wrap::before {
-    content: "";
+/* Статичная основа гирлянды: провод, патроны и приглушённые лампочки */
+.garland {
     position: absolute;
     left: 10px;
     right: 10px;
     bottom: -14px;
     height: 44px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 64' preserveAspectRatio='none'%3E%3Cpath d='M0,8 Q400,34 800,8' fill='none' stroke='%234A7C59' stroke-width='3' stroke-linecap='round'/%3E%3Cg%3E%3Crect x='96' y='13' width='8' height='7' rx='2' fill='%236b7280'/%3E%3Cellipse cx='100' cy='28' rx='9' ry='11' fill='%23e74c3c'/%3E%3Ccircle cx='97' cy='25' r='2.5' fill='%23ffffff' opacity='0.45'/%3E%3Crect x='196' y='17' width='8' height='7' rx='2' fill='%236b7280'/%3E%3Cellipse cx='200' cy='32' rx='9' ry='11' fill='%23f1c40f'/%3E%3Ccircle cx='197' cy='29' r='2.5' fill='%23ffffff' opacity='0.45'/%3E%3Crect x='296' y='20' width='8' height='7' rx='2' fill='%236b7280'/%3E%3Cellipse cx='300' cy='35' rx='9' ry='11' fill='%232ecc71'/%3E%3Ccircle cx='297' cy='32' r='2.5' fill='%23ffffff' opacity='0.45'/%3E%3Crect x='396' y='21' width='8' height='7' rx='2' fill='%236b7280'/%3E%3Cellipse cx='400' cy='36' rx='9' ry='11' fill='%233498db'/%3E%3Ccircle cx='397' cy='33' r='2.5' fill='%23ffffff' opacity='0.45'/%3E%3Crect x='496' y='20' width='8' height='7' rx='2' fill='%236b7280'/%3E%3Cellipse cx='500' cy='35' rx='9' ry='11' fill='%23e74c3c'/%3E%3Ccircle cx='497' cy='32' r='2.5' fill='%23ffffff' opacity='0.45'/%3E%3Crect x='596' y='17' width='8' height='7' rx='2' fill='%236b7280'/%3E%3Cellipse cx='600' cy='32' rx='9' ry='11' fill='%23f1c40f'/%3E%3Ccircle cx='597' cy='29' r='2.5' fill='%23ffffff' opacity='0.45'/%3E%3Crect x='696' y='13' width='8' height='7' rx='2' fill='%236b7280'/%3E%3Cellipse cx='700' cy='28' rx='9' ry='11' fill='%232ecc71'/%3E%3Ccircle cx='697' cy='25' r='2.5' fill='%23ffffff' opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 64' preserveAspectRatio='none'%3E%3Cpath d='M0,8 Q400,34 800,8' fill='none' stroke='%234A7C59' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='96' y='13' width='8' height='7' rx='2' fill='%236b7280'/%3E%3Cellipse cx='100' cy='28' rx='9' ry='11' fill='%23e74c3c' opacity='0.22'/%3E%3Crect x='196' y='17' width='8' height='7' rx='2' fill='%236b7280'/%3E%3Cellipse cx='200' cy='32' rx='9' ry='11' fill='%23f1c40f' opacity='0.22'/%3E%3Crect x='296' y='20' width='8' height='7' rx='2' fill='%236b7280'/%3E%3Cellipse cx='300' cy='35' rx='9' ry='11' fill='%232ecc71' opacity='0.22'/%3E%3Crect x='396' y='21' width='8' height='7' rx='2' fill='%236b7280'/%3E%3Cellipse cx='400' cy='36' rx='9' ry='11' fill='%233498db' opacity='0.22'/%3E%3Crect x='496' y='20' width='8' height='7' rx='2' fill='%236b7280'/%3E%3Cellipse cx='500' cy='35' rx='9' ry='11' fill='%23e74c3c' opacity='0.22'/%3E%3Crect x='596' y='17' width='8' height='7' rx='2' fill='%236b7280'/%3E%3Cellipse cx='600' cy='32' rx='9' ry='11' fill='%23f1c40f' opacity='0.22'/%3E%3Crect x='696' y='13' width='8' height='7' rx='2' fill='%236b7280'/%3E%3Cellipse cx='700' cy='28' rx='9' ry='11' fill='%232ecc71' opacity='0.22'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: center bottom;
     background-size: 100% 100%;
-    pointer-events: none;
-    z-index: 2;
-    animation: garlandGlow 2s ease-in-out infinite alternate;
-}
-@keyframes garlandGlow {
-    0% { opacity: 0.85; filter: brightness(1); }
-    100% { opacity: 1; filter: brightness(1.15); }
 }
 
+/* Мигающие лампочки: нечётные (красные/зелёные) */
+.garland::before,
+.garland::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 100% 100%;
+    will-change: opacity;
+}
+
+.garland::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 64' preserveAspectRatio='none'%3E%3Cellipse cx='100' cy='28' rx='10' ry='12' fill='%23e74c3c'/%3E%3Ccircle cx='97' cy='25' r='2.5' fill='%23ffffff' opacity='0.55'/%3E%3Cellipse cx='300' cy='35' rx='10' ry='12' fill='%232ecc71'/%3E%3Ccircle cx='297' cy='32' r='2.5' fill='%23ffffff' opacity='0.55'/%3E%3Cellipse cx='500' cy='35' rx='10' ry='12' fill='%23e74c3c'/%3E%3Ccircle cx='497' cy='32' r='2.5' fill='%23ffffff' opacity='0.55'/%3E%3Cellipse cx='700' cy='28' rx='10' ry='12' fill='%232ecc71'/%3E%3Ccircle cx='697' cy='25' r='2.5' fill='%23ffffff' opacity='0.55'/%3E%3C/svg%3E");
+    animation: bulbBlinkOdd 1.4s ease-in-out infinite;
+}
+
+/* Мигающие лампочки: чётные (жёлтые/синие) — в противофазе */
+.garland::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 64' preserveAspectRatio='none'%3E%3Cellipse cx='200' cy='32' rx='10' ry='12' fill='%23f1c40f'/%3E%3Ccircle cx='197' cy='29' r='2.5' fill='%23ffffff' opacity='0.55'/%3E%3Cellipse cx='400' cy='36' rx='10' ry='12' fill='%233498db'/%3E%3Ccircle cx='397' cy='33' r='2.5' fill='%23ffffff' opacity='0.55'/%3E%3Cellipse cx='600' cy='32' rx='10' ry='12' fill='%23f1c40f'/%3E%3Ccircle cx='597' cy='29' r='2.5' fill='%23ffffff' opacity='0.55'/%3E%3C/svg%3E");
+    animation: bulbBlinkEven 1.4s ease-in-out infinite;
+}
+
+@keyframes bulbBlinkOdd {
+    0%, 100% { opacity: 1; filter: brightness(1.2); }
+    50% { opacity: 0.12; filter: brightness(0.9); }
+}
+@keyframes bulbBlinkEven {
+    0%, 100% { opacity: 0.12; filter: brightness(0.9); }
+    50% { opacity: 1; filter: brightness(1.2); }
+}
+
+/* Белая SVG-снежинка перед названием категории */
 .category-header .header-left::before {
     content: "";
     display: inline-block;
@@ -452,11 +632,7 @@ body {
     opacity: 0.9;
 }
 
-.h-scroll-card,
-.card { box-shadow: 0 2px 8px rgba(74, 124, 89, 0.08); }
-.h-scroll-card:active,
-.card:active { box-shadow: 0 2px 12px rgba(74, 124, 89, 0.18); }
-
+/* Декоративная снежинка в правом верхнем углу */
 body::after {
     content: "";
     position: fixed;
@@ -470,26 +646,8 @@ body::after {
     z-index: 1;
 }
 
-.cart-bar-icon { font-size: 0; }
-.cart-bar-icon::before { content: "🎁"; font-size: 18px; }
-
-.show-all-card { background: #f8fbf9; border-color: #c8e6c9; }
-.show-all-card .all-icon { color: #4A7C59; }
-
-.h-scroll-card {
-    width: 156px;
-    min-height: 126px;
-    padding: 12px 12px 10px;
-}
-.h-scroll-card .h-body { gap: 4px; padding-bottom: 4px; }
-.h-scroll-card .h-name { font-size: 14.5px; }
-.h-scroll-card .h-description { font-size: 11.5px; -webkit-line-clamp: 2; }
-.h-scroll-card .h-price { min-height: 26px; padding-top: 6px; font-size: 15px; }
-.h-scroll-card .h-counter { min-height: 30px; padding-top: 6px; }
-.show-all-card { width: 130px; min-height: 126px; padding: 12px 10px; }
-
 @media (max-width: 699px) {
-    .logo-wrap { padding: 10px 12px 18px; margin-bottom: 4px; }
+    .logo-wrap { padding: 10px 12px 22px; margin-bottom: 14px; }
     .logo-wrap .logo { height: 68px; }
     .share-btn { margin-top: 2px; padding: 5px 12px; font-size: 11.5px; }
     .hint { padding: 6px 18px 8px; font-size: 13.5px; line-height: 1.45; max-width: 430px; }
@@ -505,6 +663,7 @@ body::after {
         <img src="IMG_1224.png" alt="Логотип" class="logo">
         <br>
         <button class="share-btn" id="shareBtn">Поделиться меню</button>
+        <div class="garland" aria-hidden="true"></div>
     </div>
 
     <div class="hint">
@@ -525,7 +684,7 @@ body::after {
 
     <div class="cart-bar" id="cartBar">
         <div class="cart-bar-info">
-            <span class="cart-bar-icon">🛒</span>
+            <span class="cart-bar-icon">🎁</span>
             <span class="cart-bar-count" id="cartBarCount">0</span>
             <span class="cart-bar-sum" id="cartBarSum"></span>
         </div>
@@ -559,7 +718,8 @@ body::after {
     </div>
 
     <div class="toast" id="toast"></div>
-        <script type="module">
+
+    <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
@@ -619,7 +779,9 @@ function flyGlass(fromElement) {
     if (!cartBar) return;
     
     const fromRect = fromElement.getBoundingClientRect();
-    const toRect = cartBar.querySelector('.cart-bar-icon').getBoundingClientRect();
+    const iconEl = cartBar.querySelector('.cart-bar-icon');
+    if (!iconEl) return;
+    const toRect = iconEl.getBoundingClientRect();
     
     const glass = document.createElement('div');
     glass.className = 'fly-glass';
@@ -662,6 +824,22 @@ function clearCart() {
     Object.keys(cart).forEach(function(k) { delete cart[k]; });
     try { localStorage.removeItem('bar_cart'); } catch (e) { }
     updateCartUI();
+}
+
+function updateSingleScrollArrow(wrap) {
+    if (!wrap) return;
+    const scroller = wrap.querySelector('.horizontal-scroll');
+    const arrow = wrap.querySelector('.scroll-arrow');
+    if (!scroller || !arrow) return;
+    const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+    const canScrollRight = maxScroll > 8;
+    const isAtStart = scroller.scrollLeft < 10;
+    const shouldShow = canScrollRight && isAtStart;
+    arrow.classList.toggle('hidden', !shouldShow);
+}
+
+function updateAllScrollArrows() {
+    document.querySelectorAll('.h-scroll-wrap').forEach(updateSingleScrollArrow);
 }
 
 function updateCartUI(pulseName) {
@@ -806,9 +984,13 @@ function applyFilters() {
         });
         section.classList.toggle('hidden', !anyVisible);
     });
+    requestAnimationFrame(updateAllScrollArrows);
 }
 
 searchInput.addEventListener('input', applyFilters);
+window.addEventListener('resize', function() {
+    requestAnimationFrame(updateAllScrollArrows);
+});
 
 const scrollTopBtn = document.getElementById('scrollTop');
 window.addEventListener('scroll', function() {
@@ -1004,8 +1186,12 @@ onSnapshot(collection(db, "tinctures"),
                 '<span class="arrow">▼</span>';
             header.addEventListener('click', function() {
                 section.classList.toggle('collapsed');
+                requestAnimationFrame(updateAllScrollArrows);
             });
             section.appendChild(header);
+
+            const hWrap = document.createElement('div');
+            hWrap.className = 'h-scroll-wrap';
 
             const hScroll = document.createElement('div');
             hScroll.className = 'horizontal-scroll';
@@ -1024,10 +1210,27 @@ onSnapshot(collection(db, "tinctures"),
             showAllCard.addEventListener('click', function(e) {
                 e.stopPropagation();
                 section.classList.remove('collapsed');
+                requestAnimationFrame(updateAllScrollArrows);
             });
             hScroll.appendChild(showAllCard);
 
-            section.appendChild(hScroll);
+            const arrowBtn = document.createElement('button');
+            arrowBtn.type = 'button';
+            arrowBtn.className = 'scroll-arrow';
+            arrowBtn.setAttribute('aria-label', 'Листать вправо');
+            arrowBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+            arrowBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                hScroll.scrollBy({ left: Math.max(180, hScroll.clientWidth * 0.75), behavior: 'smooth' });
+            });
+
+            hScroll.addEventListener('scroll', function() {
+                updateSingleScrollArrow(hWrap);
+            }, { passive: true });
+
+            hWrap.appendChild(hScroll);
+            hWrap.appendChild(arrowBtn);
+            section.appendChild(hWrap);
 
             const cardsWrap = document.createElement('div');
             cardsWrap.className = 'cards';
@@ -1044,6 +1247,8 @@ onSnapshot(collection(db, "tinctures"),
         });
 
         updateCartUI();
+        requestAnimationFrame(updateAllScrollArrows);
+        setTimeout(updateAllScrollArrows, 200);
     },
     function(error) {
         console.error("Ошибка загрузки настоек:", error);
