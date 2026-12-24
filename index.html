@@ -117,19 +117,19 @@ body {
     box-shadow: 0 1px 2px rgba(0,0,0,0.02);
     text-align: center;
 }
-.h-scroll-card:active { 
-    transform: scale(0.98); 
-    background: #fafafa; 
+.h-scroll-card:active {
+    transform: scale(0.98);
+    background: #fafafa;
     border-color: #e5e5e5;
 }
-.h-scroll-card.unavailable { 
-    background: #fafafa; 
-    cursor: default; 
+.h-scroll-card.unavailable {
+    background: #fafafa;
+    cursor: default;
     opacity: 0.45;
     box-shadow: none;
 }
-.h-scroll-card.selected { 
-    border-color: #2c2c2c; 
+.h-scroll-card.selected {
+    border-color: #2c2c2c;
     background: #fcfcfc;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
@@ -232,9 +232,9 @@ body {
     gap: 8px;
     min-height: 190px;
 }
-.show-all-card:active { 
-    transform: scale(0.97); 
-    background: #f0f0f0; 
+.show-all-card:active {
+    transform: scale(0.97);
+    background: #f0f0f0;
     border-color: #bbbbbb;
 }
 .show-all-card .all-icon {
@@ -535,6 +535,105 @@ body {
     .category-header { font-size: 13px; letter-spacing: 4px; padding: 20px 16px; }
     .scroll-top { right: 24px; bottom: 140px; }
     .modal-btn-row { flex-wrap: nowrap; }
+}
+
+/* ===== НОВОГОДНЕЕ ОФОРМЛЕНИЕ: СНЕЖНЫЙ МИНИМАЛИЗМ + ГИРЛЯНДА ===== */
+
+/* --- Шапка: зимний градиент + снежинка --- */
+.logo-wrap {
+    background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);
+    border-radius: 0 0 24px 24px;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.logo-wrap::after {
+    content: "❄";
+    display: block;
+    font-size: 18px;
+    color: #4A7C59;
+    opacity: 0.5;
+    margin-top: 6px;
+    line-height: 1;
+}
+
+/* --- Гирлянда под шапкой --- */
+.logo-wrap::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    height: 20px;
+    background:
+        radial-gradient(circle at 10% 50%, #e74c3c 5px, transparent 6px),
+        radial-gradient(circle at 25% 50%, #f1c40f 5px, transparent 6px),
+        radial-gradient(circle at 40% 50%, #2ecc71 5px, transparent 6px),
+        radial-gradient(circle at 55% 50%, #3498db 5px, transparent 6px),
+        radial-gradient(circle at 70% 50%, #e74c3c 5px, transparent 6px),
+        radial-gradient(circle at 85% 50%, #f1c40f 5px, transparent 6px),
+        radial-gradient(circle at 100% 50%, #2ecc71 5px, transparent 6px);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 2;
+    animation: garlandGlow 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes garlandGlow {
+    0% { opacity: 0.75; filter: brightness(1); }
+    100% { opacity: 1; filter: brightness(1.25); }
+}
+
+/* --- Снежинка перед названием категории --- */
+.category-header .header-left::before {
+    content: "❄";
+    font-size: 12px;
+    color: #ffffff;
+    opacity: 0.8;
+    margin-right: 4px;
+}
+
+/* --- Лёгкая «морозная» тень у карточек --- */
+.h-scroll-card,
+.card {
+    box-shadow: 0 2px 8px rgba(74, 124, 89, 0.08);
+}
+
+.h-scroll-card:active,
+.card:active {
+    box-shadow: 0 2px 12px rgba(74, 124, 89, 0.18);
+}
+
+/* --- Декоративная снежинка в правом верхнем углу --- */
+body::after {
+    content: "❄";
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    font-size: 28px;
+    color: #4A7C59;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* --- Иконка корзины: подарок вместо тележки --- */
+.cart-bar-icon {
+    font-size: 0;
+}
+.cart-bar-icon::before {
+    content: "🎁";
+    font-size: 18px;
+}
+
+/* --- Кнопка «Показать все»: снежный оттенок --- */
+.show-all-card {
+    background: #f8fbf9;
+    border-color: #c8e6c9;
+}
+.show-all-card .all-icon {
+    color: #4A7C59;
 }
 </style>
 </head>
