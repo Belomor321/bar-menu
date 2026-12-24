@@ -90,12 +90,31 @@ body {
 }
 .category-section.collapsed .category-header .arrow { transform: rotate(-90deg); }
 
-/* Обёртка горизонтальной прокрутки + стрелка-указатель */
+/* Обёртка горизонтальной прокрутки + мягкие края + стрелка */
 .h-scroll-wrap {
     position: relative;
     margin: 0 -12px;
 }
 .category-section:not(.collapsed) .h-scroll-wrap { display: none; }
+
+.h-scroll-wrap::before,
+.h-scroll-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 18px;
+    pointer-events: none;
+    z-index: 3;
+}
+.h-scroll-wrap::before {
+    left: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%);
+}
+.h-scroll-wrap::after {
+    right: 0;
+    background: linear-gradient(270deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%);
+}
 
 .horizontal-scroll {
     display: flex; gap: 10px;
@@ -105,35 +124,37 @@ body {
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     align-items: stretch;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: 12px;
 }
 .horizontal-scroll::-webkit-scrollbar { display: none; }
 
-/* Стрелка: деликатная, аккуратная */
+/* Стрелка: крупнее и удобнее для нажатия */
 .scroll-arrow {
     position: absolute;
     right: 6px;
     top: 50%;
     transform: translateY(-50%);
-    width: 28px;
-    height: 28px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    border: 1px solid rgba(74, 124, 89, 0.18);
-    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(74, 124, 89, 0.22);
+    background: rgba(255, 255, 255, 0.86);
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
-    color: rgba(74, 124, 89, 0.78);
+    color: rgba(74, 124, 89, 0.88);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 5;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
     transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
     opacity: 1;
     visibility: visible;
     padding: 0;
 }
-.scroll-arrow svg { width: 14px; height: 14px; display: block; }
+.scroll-arrow svg { width: 18px; height: 18px; display: block; }
 .scroll-arrow.hidden {
     opacity: 0;
     visibility: hidden;
@@ -161,6 +182,7 @@ body {
     min-height: 136px;
     box-shadow: 0 2px 8px rgba(74, 124, 89, 0.08);
     text-align: center;
+    scroll-snap-align: start;
 }
 .h-scroll-card:active {
     transform: scale(0.98);
@@ -261,6 +283,7 @@ body {
     gap: 8px;
     height: auto;
     min-height: 136px;
+    scroll-snap-align: start;
 }
 .show-all-card:active {
     transform: scale(0.97);
@@ -320,9 +343,9 @@ body {
         /* Висящий шар и звёздочка — левый верхний угол */
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 58'%3E%3Cline x1='18' y1='2' x2='18' y2='13' stroke='%23b99a5b' stroke-width='0.9' opacity='0.45'/%3E%3Cellipse cx='18' cy='21' rx='6' ry='7' fill='%234fa3c7' opacity='0.24'/%3E%3Cpath d='M40 24 L 41.5 28 L 45.5 28.4 L 42.4 31 L 43.2 35 L 40 33 L 36.8 35 L 37.6 31 L 34.5 28.4 L 38.5 28 Z' fill='%23f0b93a' opacity='0.28'/%3E%3C/svg%3E"),
         /* Подарок с бантом — левый нижний угол */
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 62'%3E%3Crect x='12' y='26' width='28' height='24' rx='2.5' fill='%23edf6f0' stroke='%234A7C59' stroke-width='1.2' opacity='0.26'/%3E%3Crect x='10' y='22' width='32' height='7' rx='1.5' fill='%234A7C59' opacity='0.22'/%3E%3Crect x='23' y='22' width='5' height='28' fill='%23d94b43' opacity='0.24'/%3E%3Crect x='10' y='28' width='32' height='4' fill='%23d94b43' opacity='0.22'/%3E%3Cpath d='M25.5 22 C 19 13, 13 16, 18 22 C 21 25, 24 24, 25.5 22 Z' fill='%23d94b43' opacity='0.28'/%3E%3Cpath d='M25.5 22 C 32 13, 38 16, 33 22 C 30 25, 27 24, 25.5 22 Z' fill='%23d94b43' opacity='0.28'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 62'%3E%3Crect x='12' y='26' width='28' height='24' rx='2.5' fill='%23edf6f0' stroke='%234A7C59' stroke-width='1.2' opacity='0.36'/%3E%3Crect x='10' y='22' width='32' height='7' rx='1.5' fill='%234A7C59' opacity='0.32'/%3E%3Crect x='23' y='22' width='5' height='28' fill='%23d94b43' opacity='0.35'/%3E%3Crect x='10' y='28' width='32' height='4' fill='%23d94b43' opacity='0.32'/%3E%3Cpath d='M25.5 22 C 19 13, 13 16, 18 22 C 21 25, 24 24, 25.5 22 Z' fill='%23d94b43' opacity='0.38'/%3E%3Cpath d='M25.5 22 C 32 13, 38 16, 33 22 C 30 25, 27 24, 25.5 22 Z' fill='%23d94b43' opacity='0.38'/%3E%3C/svg%3E"),
         /* Колокольчик — правый нижний угол */
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 58'%3E%3Cpath d='M20 45 C 17 35, 22 24, 31 22 C 40 24, 45 35, 42 45 C 39 48, 23 48, 20 45 Z' fill='%23f0b93a' opacity='0.25'/%3E%3Cpath d='M18 45 Q 31 49 44 45' fill='none' stroke='%23c49e4f' stroke-width='1.6' stroke-linecap='round' opacity='0.3'/%3E%3Ccircle cx='31' cy='49' r='2.4' fill='%23c49e4f' opacity='0.3'/%3E%3Crect x='28' y='19' width='6' height='3.2' rx='1.2' fill='%234A7C59' opacity='0.32'/%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 58'%3E%3Cpath d='M20 45 C 17 35, 22 24, 31 22 C 40 24, 45 35, 42 45 C 39 48, 23 48, 20 45 Z' fill='%23f0b93a' opacity='0.36'/%3E%3Cpath d='M18 45 Q 31 49 44 45' fill='none' stroke='%23c49e4f' stroke-width='1.6' stroke-linecap='round' opacity='0.42'/%3E%3Ccircle cx='31' cy='49' r='2.4' fill='%23c49e4f' opacity='0.42'/%3E%3Crect x='28' y='19' width='6' height='3.2' rx='1.2' fill='%234A7C59' opacity='0.44'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position:
         right -2px top -2px,
@@ -616,7 +639,7 @@ body {
 .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 @media (min-width: 700px) {
-    .logo-wrap { padding: 20px 20px 8px 20px; }
+    .logo-wrap { padding: 20px 20px 10px 20px; }
     .logo-wrap .logo { height: 120px; }
     .search-row { padding: 10px 20px; }
     .category-section { padding: 0 20px; max-width: 1100px; margin: 0 auto; }
@@ -624,6 +647,7 @@ body {
     .horizontal-scroll {
         margin: 0;
         padding: 12px 0 20px 0;
+        scroll-padding-left: 0;
     }
     .h-scroll-card { width: 192px; }
     .cards {
@@ -638,7 +662,7 @@ body {
     .category-header { font-size: 13px; letter-spacing: 4px; padding: 20px 16px; }
     .scroll-top { right: 24px; bottom: 140px; }
     .modal-btn-row { flex-wrap: nowrap; }
-    .scroll-arrow { right: 4px; }
+    .scroll-arrow { right: 8px; }
     .h-scroll-card.available::before,
     .card.available::before {
         background-size:
@@ -665,34 +689,30 @@ body {
     width: 100%;
     max-width: 460px;
     height: auto;
-    margin: 2px auto -2px auto;
+    margin: 8px auto 0 auto;
     overflow: visible;
     pointer-events: none;
 }
 
 .garland-svg .bulb {
-    transform-box: fill-box;
-    transform-origin: center;
     animation: bulbBreath 3s ease-in-out infinite;
     animation-delay: var(--d, 0s);
 }
 
 .garland-svg .halo {
     opacity: 0.25;
-    transform-box: fill-box;
-    transform-origin: center;
     animation: haloBreath 3s ease-in-out infinite;
     animation-delay: var(--d, 0s);
 }
 
 @keyframes bulbBreath {
-    0%, 100% { opacity: 0.76; filter: brightness(0.94) saturate(0.95); }
-    50% { opacity: 1; filter: brightness(1.18) saturate(1.1); }
+    0%, 100% { opacity: 0.78; }
+    50% { opacity: 1; }
 }
 
 @keyframes haloBreath {
-    0%, 100% { opacity: 0.12; transform: scale(0.86); }
-    50% { opacity: 0.68; transform: scale(1.12); }
+    0%, 100% { opacity: 0.12; }
+    50% { opacity: 0.78; }
 }
 
 .category-header .header-left::before {
@@ -722,7 +742,7 @@ body::after {
     .logo-wrap { padding: 10px 10px 6px; margin-bottom: 6px; }
     .logo-wrap .logo { height: 68px; }
     .share-btn { margin-top: 2px; padding: 5px 12px; font-size: 11.5px; }
-    .garland-svg { max-width: 390px; margin: 2px auto -2px auto; }
+    .garland-svg { max-width: 390px; margin: 7px auto 0 auto; }
     .hint { padding: 8px 18px 8px; font-size: 13.5px; line-height: 1.45; max-width: 430px; }
     .hint .hint-line { margin-bottom: 5px; }
     .search-row { padding: 6px 12px; }
@@ -737,7 +757,7 @@ body::after {
         <br>
         <button class="share-btn" id="shareBtn">Поделиться меню</button>
 
-        <!-- Аккуратная гирлянда с мерцанием-дыханием -->
+        <!-- Гирлянда: все лампочки точно на шнуре, висят вниз естественно -->
         <svg class="garland-svg" viewBox="0 0 600 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
             <defs>
                 <radialGradient id="g-yellow" cx="35%" cy="28%" r="75%">
@@ -803,9 +823,9 @@ body::after {
 
                 <g id="b-yellow">
                     <circle class="halo" cx="0" cy="16" r="15" fill="url(#h-yellow)"/>
-                    <circle cx="0" cy="0" r="1.9" fill="#3a2d24"/>
-                    <rect x="-4.6" y="-1.2" width="9.2" height="7" rx="1.7" fill="url(#socket-grad)" stroke="#3a2210" stroke-width="0.8"/>
-                    <rect x="-3" y="-0.2" width="1.7" height="5" rx="0.8" fill="#ffffff" opacity="0.28"/>
+                    <circle cx="0" cy="0" r="2.1" fill="#3a2d24"/>
+                    <rect x="-4.6" y="-1.6" width="9.2" height="7.2" rx="1.7" fill="url(#socket-grad)" stroke="#3a2210" stroke-width="0.8"/>
+                    <rect x="-3" y="-0.4" width="1.7" height="5" rx="0.8" fill="#ffffff" opacity="0.28"/>
                     <use href="#drop-path" fill="url(#g-yellow)" stroke="#6b4e08" stroke-width="0.7"/>
                     <ellipse cx="-2.7" cy="13" rx="1.8" ry="3.8" transform="rotate(-16 -2.7 13)" fill="#ffffff" opacity="0.68"/>
                     <circle cx="-3.8" cy="19.2" r="0.85" fill="#ffffff" opacity="0.6"/>
@@ -813,9 +833,9 @@ body::after {
                 </g>
                 <g id="b-orange">
                     <circle class="halo" cx="0" cy="16" r="15" fill="url(#h-orange)"/>
-                    <circle cx="0" cy="0" r="1.9" fill="#3a2d24"/>
-                    <rect x="-4.6" y="-1.2" width="9.2" height="7" rx="1.7" fill="url(#socket-grad)" stroke="#3a2210" stroke-width="0.8"/>
-                    <rect x="-3" y="-0.2" width="1.7" height="5" rx="0.8" fill="#ffffff" opacity="0.28"/>
+                    <circle cx="0" cy="0" r="2.1" fill="#3a2d24"/>
+                    <rect x="-4.6" y="-1.6" width="9.2" height="7.2" rx="1.7" fill="url(#socket-grad)" stroke="#3a2210" stroke-width="0.8"/>
+                    <rect x="-3" y="-0.4" width="1.7" height="5" rx="0.8" fill="#ffffff" opacity="0.28"/>
                     <use href="#drop-path" fill="url(#g-orange)" stroke="#7a3b04" stroke-width="0.7"/>
                     <ellipse cx="-2.7" cy="13" rx="1.8" ry="3.8" transform="rotate(-16 -2.7 13)" fill="#ffffff" opacity="0.68"/>
                     <circle cx="-3.8" cy="19.2" r="0.85" fill="#ffffff" opacity="0.6"/>
@@ -823,9 +843,9 @@ body::after {
                 </g>
                 <g id="b-red">
                     <circle class="halo" cx="0" cy="16" r="15" fill="url(#h-red)"/>
-                    <circle cx="0" cy="0" r="1.9" fill="#3a2d24"/>
-                    <rect x="-4.6" y="-1.2" width="9.2" height="7" rx="1.7" fill="url(#socket-grad)" stroke="#3a2210" stroke-width="0.8"/>
-                    <rect x="-3" y="-0.2" width="1.7" height="5" rx="0.8" fill="#ffffff" opacity="0.28"/>
+                    <circle cx="0" cy="0" r="2.1" fill="#3a2d24"/>
+                    <rect x="-4.6" y="-1.6" width="9.2" height="7.2" rx="1.7" fill="url(#socket-grad)" stroke="#3a2210" stroke-width="0.8"/>
+                    <rect x="-3" y="-0.4" width="1.7" height="5" rx="0.8" fill="#ffffff" opacity="0.28"/>
                     <use href="#drop-path" fill="url(#g-red)" stroke="#5c0d0d" stroke-width="0.7"/>
                     <ellipse cx="-2.7" cy="13" rx="1.8" ry="3.8" transform="rotate(-16 -2.7 13)" fill="#ffffff" opacity="0.68"/>
                     <circle cx="-3.8" cy="19.2" r="0.85" fill="#ffffff" opacity="0.6"/>
@@ -833,9 +853,9 @@ body::after {
                 </g>
                 <g id="b-green">
                     <circle class="halo" cx="0" cy="16" r="15" fill="url(#h-green)"/>
-                    <circle cx="0" cy="0" r="1.9" fill="#3a2d24"/>
-                    <rect x="-4.6" y="-1.2" width="9.2" height="7" rx="1.7" fill="url(#socket-grad)" stroke="#3a2210" stroke-width="0.8"/>
-                    <rect x="-3" y="-0.2" width="1.7" height="5" rx="0.8" fill="#ffffff" opacity="0.28"/>
+                    <circle cx="0" cy="0" r="2.1" fill="#3a2d24"/>
+                    <rect x="-4.6" y="-1.6" width="9.2" height="7.2" rx="1.7" fill="url(#socket-grad)" stroke="#3a2210" stroke-width="0.8"/>
+                    <rect x="-3" y="-0.4" width="1.7" height="5" rx="0.8" fill="#ffffff" opacity="0.28"/>
                     <use href="#drop-path" fill="url(#g-green)" stroke="#14451a" stroke-width="0.7"/>
                     <ellipse cx="-2.7" cy="13" rx="1.8" ry="3.8" transform="rotate(-16 -2.7 13)" fill="#ffffff" opacity="0.68"/>
                     <circle cx="-3.8" cy="19.2" r="0.85" fill="#ffffff" opacity="0.6"/>
@@ -843,9 +863,9 @@ body::after {
                 </g>
                 <g id="b-blue">
                     <circle class="halo" cx="0" cy="16" r="15" fill="url(#h-blue)"/>
-                    <circle cx="0" cy="0" r="1.9" fill="#3a2d24"/>
-                    <rect x="-4.6" y="-1.2" width="9.2" height="7" rx="1.7" fill="url(#socket-grad)" stroke="#3a2210" stroke-width="0.8"/>
-                    <rect x="-3" y="-0.2" width="1.7" height="5" rx="0.8" fill="#ffffff" opacity="0.28"/>
+                    <circle cx="0" cy="0" r="2.1" fill="#3a2d24"/>
+                    <rect x="-4.6" y="-1.6" width="9.2" height="7.2" rx="1.7" fill="url(#socket-grad)" stroke="#3a2210" stroke-width="0.8"/>
+                    <rect x="-3" y="-0.4" width="1.7" height="5" rx="0.8" fill="#ffffff" opacity="0.28"/>
                     <use href="#drop-path" fill="url(#g-blue)" stroke="#013e6b" stroke-width="0.7"/>
                     <ellipse cx="-2.7" cy="13" rx="1.8" ry="3.8" transform="rotate(-16 -2.7 13)" fill="#ffffff" opacity="0.68"/>
                     <circle cx="-3.8" cy="19.2" r="0.85" fill="#ffffff" opacity="0.6"/>
@@ -853,34 +873,42 @@ body::after {
                 </g>
             </defs>
 
-            <!-- Плавный симметричный шнур, полностью в пределах viewBox (16..584) -->
-            <path d="M 16 26
-                     C 58 68, 112 70, 148 46
-                     C 160 38, 174 24, 162 18
-                     C 152 13, 140 24, 152 36
-                     C 174 56, 232 76, 300 68
-                     C 368 76, 426 56, 448 36
-                     C 460 24, 448 13, 438 18
-                     C 426 24, 440 38, 452 46
-                     C 488 70, 542 68, 584 26"
-                  fill="none" stroke="#3a2f27" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Симметричный плавный шнур с двумя аккуратными завитками -->
+            <path d="M 16 30
+                     C 34 54, 70 66, 110 64
+                     C 128 63, 142 55, 144 43
+                     C 146 33, 132 30, 130 40
+                     C 128 52, 150 68, 186 74
+                     C 224 80, 262 82, 300 82
+                     C 338 82, 376 80, 414 74
+                     C 450 68, 472 52, 470 40
+                     C 468 30, 454 33, 456 43
+                     C 458 55, 472 63, 490 64
+                     C 530 66, 566 54, 584 30"
+                  fill="none" stroke="#3a2f27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-            <!-- Лампочки по шнуру с разными фазами дыхания -->
-            <g class="bulb" style="--d: 0s"><use href="#b-yellow" transform="translate(36, 44) rotate(24)"/></g>
-            <g class="bulb" style="--d: -0.4s"><use href="#b-green" transform="translate(74, 61) rotate(8)"/></g>
-            <g class="bulb" style="--d: -0.8s"><use href="#b-orange" transform="translate(116, 66) rotate(-6)"/></g>
-            <g class="bulb" style="--d: -1.2s"><use href="#b-blue" transform="translate(163, 20) rotate(138)"/></g>
-            <g class="bulb" style="--d: -1.6s"><use href="#b-red" transform="translate(178, 51) rotate(-26)"/></g>
-            <g class="bulb" style="--d: -2s"><use href="#b-yellow" transform="translate(220, 70) rotate(14)"/></g>
-            <g class="bulb" style="--d: -2.4s"><use href="#b-blue" transform="translate(262, 74) rotate(2)"/></g>
-            <g class="bulb" style="--d: -0.2s"><use href="#b-red" transform="translate(300, 70) rotate(0)"/></g>
-            <g class="bulb" style="--d: -0.6s"><use href="#b-green" transform="translate(338, 74) rotate(-2)"/></g>
-            <g class="bulb" style="--d: -1s"><use href="#b-yellow" transform="translate(380, 70) rotate(-14)"/></g>
-            <g class="bulb" style="--d: -1.4s"><use href="#b-orange" transform="translate(422, 51) rotate(26)"/></g>
-            <g class="bulb" style="--d: -1.8s"><use href="#b-green" transform="translate(437, 20) rotate(138)"/></g>
-            <g class="bulb" style="--d: -2.2s"><use href="#b-blue" transform="translate(484, 66) rotate(6)"/></g>
-            <g class="bulb" style="--d: -2.6s"><use href="#b-red" transform="translate(526, 61) rotate(-8)"/></g>
-            <g class="bulb" style="--d: -3s"><use href="#b-orange" transform="translate(564, 44) rotate(-24)"/></g>
+            <!-- Маленькие золотые бусины на вершинах завитков вместо перевёрнутых лампочек -->
+            <g>
+                <circle cx="138.5" cy="34" r="3.2" fill="#f0b93a" stroke="#b8860b" stroke-width="0.6"/>
+                <circle cx="137.5" cy="33" r="1" fill="#ffffff" opacity="0.75"/>
+                <circle cx="461.5" cy="34" r="3.2" fill="#f0b93a" stroke="#b8860b" stroke-width="0.6"/>
+                <circle cx="460.5" cy="33" r="1" fill="#ffffff" opacity="0.75"/>
+            </g>
+
+            <!-- Лампочки, точно посаженные на шнур, с естественным наклоном вниз -->
+            <g class="bulb" style="--d: 0s"><use href="#b-yellow" transform="translate(30.3, 44.1) rotate(18)"/></g>
+            <g class="bulb" style="--d: -0.35s"><use href="#b-green" transform="translate(77.7, 62.4) rotate(6)"/></g>
+            <g class="bulb" style="--d: -0.7s"><use href="#b-orange" transform="translate(131.1, 58.7) rotate(14)"/></g>
+            <g class="bulb" style="--d: -1.05s"><use href="#b-red" transform="translate(146.8, 61.1) rotate(8)"/></g>
+            <g class="bulb" style="--d: -1.4s"><use href="#b-yellow" transform="translate(214.5, 77.8) rotate(4)"/></g>
+            <g class="bulb" style="--d: -1.75s"><use href="#b-blue" transform="translate(268.1, 81.5) rotate(1)"/></g>
+            <g class="bulb" style="--d: -2.1s"><use href="#b-red" transform="translate(300, 82) rotate(0)"/></g>
+            <g class="bulb" style="--d: -2.45s"><use href="#b-green" transform="translate(331.9, 81.5) rotate(-1)"/></g>
+            <g class="bulb" style="--d: -2.8s"><use href="#b-yellow" transform="translate(385.5, 77.8) rotate(-4)"/></g>
+            <g class="bulb" style="--d: -0.25s"><use href="#b-orange" transform="translate(453.2, 61.1) rotate(-8)"/></g>
+            <g class="bulb" style="--d: -0.6s"><use href="#b-blue" transform="translate(468.9, 58.7) rotate(-14)"/></g>
+            <g class="bulb" style="--d: -0.95s"><use href="#b-red" transform="translate(522.3, 62.4) rotate(-6)"/></g>
+            <g class="bulb" style="--d: -1.3s"><use href="#b-orange" transform="translate(569.7, 44.1) rotate(-18)"/></g>
         </svg>
     </div>
 
