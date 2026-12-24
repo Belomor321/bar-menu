@@ -683,7 +683,7 @@ body {
     position: relative;
 }
 
-/* Аккуратная симметричная гирлянда с «дыханием» */
+/* Аккуратная симметричная гирлянда с отчётливым мерцанием */
 .garland-svg {
     display: block;
     width: 100%;
@@ -694,25 +694,35 @@ body {
     pointer-events: none;
 }
 
-.garland-svg .bulb {
-    animation: bulbBreath 3s ease-in-out infinite;
+/* Лампочка и её ореол — в основном DOM, чтобы работало на iOS Safari */
+.garland-svg .bulb-core {
+    animation: bulbTwinkle 2.6s ease-in-out infinite;
     animation-delay: var(--d, 0s);
 }
 
-.garland-svg .halo {
-    opacity: 0.25;
-    animation: haloBreath 3s ease-in-out infinite;
+.garland-svg .bulb-halo {
+    animation: haloTwinkle 2.6s ease-in-out infinite;
     animation-delay: var(--d, 0s);
 }
 
-@keyframes bulbBreath {
-    0%, 100% { opacity: 0.78; }
-    50% { opacity: 1; }
+@keyframes bulbTwinkle {
+    0%, 100% {
+        opacity: 0.36;
+        filter: brightness(0.82) saturate(0.75);
+    }
+    50% {
+        opacity: 1;
+        filter: brightness(1.22) saturate(1.15);
+    }
 }
 
-@keyframes haloBreath {
-    0%, 100% { opacity: 0.12; }
-    50% { opacity: 0.78; }
+@keyframes haloTwinkle {
+    0%, 100% {
+        opacity: 0.02;
+    }
+    50% {
+        opacity: 0.92;
+    }
 }
 
 .category-header .header-left::before {
@@ -757,7 +767,7 @@ body::after {
         <br>
         <button class="share-btn" id="shareBtn">Поделиться меню</button>
 
-        <!-- Гирлянда: все лампочки точно на шнуре, висят вниз естественно -->
+        <!-- Гирлянда с отчётливым бегущим мерцанием -->
         <svg class="garland-svg" viewBox="0 0 600 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
             <defs>
                 <radialGradient id="g-yellow" cx="35%" cy="28%" r="75%">
@@ -792,23 +802,28 @@ body::after {
                 </radialGradient>
 
                 <radialGradient id="h-yellow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#fff176" stop-opacity="0.95"/>
+                    <stop offset="0%" stop-color="#fff176" stop-opacity="1"/>
+                    <stop offset="55%" stop-color="#ffe94d" stop-opacity="0.55"/>
                     <stop offset="100%" stop-color="#fff176" stop-opacity="0"/>
                 </radialGradient>
                 <radialGradient id="h-orange" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#ffb74d" stop-opacity="0.95"/>
+                    <stop offset="0%" stop-color="#ffb74d" stop-opacity="1"/>
+                    <stop offset="55%" stop-color="#ff9f2e" stop-opacity="0.55"/>
                     <stop offset="100%" stop-color="#ffb74d" stop-opacity="0"/>
                 </radialGradient>
                 <radialGradient id="h-red" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#ef5350" stop-opacity="0.95"/>
+                    <stop offset="0%" stop-color="#ff6b66" stop-opacity="1"/>
+                    <stop offset="55%" stop-color="#ef5350" stop-opacity="0.55"/>
                     <stop offset="100%" stop-color="#ef5350" stop-opacity="0"/>
                 </radialGradient>
                 <radialGradient id="h-green" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#66bb6a" stop-opacity="0.95"/>
+                    <stop offset="0%" stop-color="#81c784" stop-opacity="1"/>
+                    <stop offset="55%" stop-color="#66bb6a" stop-opacity="0.55"/>
                     <stop offset="100%" stop-color="#66bb6a" stop-opacity="0"/>
                 </radialGradient>
                 <radialGradient id="h-blue" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#4fc3f7" stop-opacity="0.95"/>
+                    <stop offset="0%" stop-color="#81d4fa" stop-opacity="1"/>
+                    <stop offset="55%" stop-color="#4fc3f7" stop-opacity="0.55"/>
                     <stop offset="100%" stop-color="#4fc3f7" stop-opacity="0"/>
                 </radialGradient>
 
@@ -822,7 +837,6 @@ body::after {
                 <path id="drop-path" d="M -3.5 5.5 C -7.6 10, -9.2 17.5, -5.2 23.2 C -2.1 27.4, 2.1 27.4, 5.2 23.2 C 9.2 17.5, 7.6 10, 3.5 5.5 Z"/>
 
                 <g id="b-yellow">
-                    <circle class="halo" cx="0" cy="16" r="15" fill="url(#h-yellow)"/>
                     <circle cx="0" cy="0" r="2.1" fill="#3a2d24"/>
                     <rect x="-4.6" y="-1.6" width="9.2" height="7.2" rx="1.7" fill="url(#socket-grad)" stroke="#3a2210" stroke-width="0.8"/>
                     <rect x="-3" y="-0.4" width="1.7" height="5" rx="0.8" fill="#ffffff" opacity="0.28"/>
@@ -832,7 +846,6 @@ body::after {
                     <circle cx="2.4" cy="19.8" r="0.75" fill="#ffffff" opacity="0.45"/>
                 </g>
                 <g id="b-orange">
-                    <circle class="halo" cx="0" cy="16" r="15" fill="url(#h-orange)"/>
                     <circle cx="0" cy="0" r="2.1" fill="#3a2d24"/>
                     <rect x="-4.6" y="-1.6" width="9.2" height="7.2" rx="1.7" fill="url(#socket-grad)" stroke="#3a2210" stroke-width="0.8"/>
                     <rect x="-3" y="-0.4" width="1.7" height="5" rx="0.8" fill="#ffffff" opacity="0.28"/>
@@ -842,7 +855,6 @@ body::after {
                     <circle cx="2.4" cy="19.8" r="0.75" fill="#ffffff" opacity="0.45"/>
                 </g>
                 <g id="b-red">
-                    <circle class="halo" cx="0" cy="16" r="15" fill="url(#h-red)"/>
                     <circle cx="0" cy="0" r="2.1" fill="#3a2d24"/>
                     <rect x="-4.6" y="-1.6" width="9.2" height="7.2" rx="1.7" fill="url(#socket-grad)" stroke="#3a2210" stroke-width="0.8"/>
                     <rect x="-3" y="-0.4" width="1.7" height="5" rx="0.8" fill="#ffffff" opacity="0.28"/>
@@ -852,7 +864,6 @@ body::after {
                     <circle cx="2.4" cy="19.8" r="0.75" fill="#ffffff" opacity="0.45"/>
                 </g>
                 <g id="b-green">
-                    <circle class="halo" cx="0" cy="16" r="15" fill="url(#h-green)"/>
                     <circle cx="0" cy="0" r="2.1" fill="#3a2d24"/>
                     <rect x="-4.6" y="-1.6" width="9.2" height="7.2" rx="1.7" fill="url(#socket-grad)" stroke="#3a2210" stroke-width="0.8"/>
                     <rect x="-3" y="-0.4" width="1.7" height="5" rx="0.8" fill="#ffffff" opacity="0.28"/>
@@ -862,7 +873,6 @@ body::after {
                     <circle cx="2.4" cy="19.8" r="0.75" fill="#ffffff" opacity="0.45"/>
                 </g>
                 <g id="b-blue">
-                    <circle class="halo" cx="0" cy="16" r="15" fill="url(#h-blue)"/>
                     <circle cx="0" cy="0" r="2.1" fill="#3a2d24"/>
                     <rect x="-4.6" y="-1.6" width="9.2" height="7.2" rx="1.7" fill="url(#socket-grad)" stroke="#3a2210" stroke-width="0.8"/>
                     <rect x="-3" y="-0.4" width="1.7" height="5" rx="0.8" fill="#ffffff" opacity="0.28"/>
@@ -887,7 +897,7 @@ body::after {
                      C 530 66, 566 54, 584 30"
                   fill="none" stroke="#3a2f27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-            <!-- Маленькие золотые бусины на вершинах завитков вместо перевёрнутых лампочек -->
+            <!-- Маленькие золотые бусины на вершинах завитков -->
             <g>
                 <circle cx="138.5" cy="34" r="3.2" fill="#f0b93a" stroke="#b8860b" stroke-width="0.6"/>
                 <circle cx="137.5" cy="33" r="1" fill="#ffffff" opacity="0.75"/>
@@ -895,20 +905,59 @@ body::after {
                 <circle cx="460.5" cy="33" r="1" fill="#ffffff" opacity="0.75"/>
             </g>
 
-            <!-- Лампочки, точно посаженные на шнур, с естественным наклоном вниз -->
-            <g class="bulb" style="--d: 0s"><use href="#b-yellow" transform="translate(30.3, 44.1) rotate(18)"/></g>
-            <g class="bulb" style="--d: -0.35s"><use href="#b-green" transform="translate(77.7, 62.4) rotate(6)"/></g>
-            <g class="bulb" style="--d: -0.7s"><use href="#b-orange" transform="translate(131.1, 58.7) rotate(14)"/></g>
-            <g class="bulb" style="--d: -1.05s"><use href="#b-red" transform="translate(146.8, 61.1) rotate(8)"/></g>
-            <g class="bulb" style="--d: -1.4s"><use href="#b-yellow" transform="translate(214.5, 77.8) rotate(4)"/></g>
-            <g class="bulb" style="--d: -1.75s"><use href="#b-blue" transform="translate(268.1, 81.5) rotate(1)"/></g>
-            <g class="bulb" style="--d: -2.1s"><use href="#b-red" transform="translate(300, 82) rotate(0)"/></g>
-            <g class="bulb" style="--d: -2.45s"><use href="#b-green" transform="translate(331.9, 81.5) rotate(-1)"/></g>
-            <g class="bulb" style="--d: -2.8s"><use href="#b-yellow" transform="translate(385.5, 77.8) rotate(-4)"/></g>
-            <g class="bulb" style="--d: -0.25s"><use href="#b-orange" transform="translate(453.2, 61.1) rotate(-8)"/></g>
-            <g class="bulb" style="--d: -0.6s"><use href="#b-blue" transform="translate(468.9, 58.7) rotate(-14)"/></g>
-            <g class="bulb" style="--d: -0.95s"><use href="#b-red" transform="translate(522.3, 62.4) rotate(-6)"/></g>
-            <g class="bulb" style="--d: -1.3s"><use href="#b-orange" transform="translate(569.7, 44.1) rotate(-18)"/></g>
+            <!-- Лампочки: ореол и стекло в основном DOM, с бегущей фазой мерцания -->
+            <g transform="translate(30.3, 44.1) rotate(18)">
+                <circle class="bulb-halo" cx="0" cy="16" r="20" fill="url(#h-yellow)" style="--d: 0s"/>
+                <use class="bulb-core" href="#b-yellow" style="--d: 0s"/>
+            </g>
+            <g transform="translate(77.7, 62.4) rotate(6)">
+                <circle class="bulb-halo" cx="0" cy="16" r="20" fill="url(#h-green)" style="--d: -0.2s"/>
+                <use class="bulb-core" href="#b-green" style="--d: -0.2s"/>
+            </g>
+            <g transform="translate(131.1, 58.7) rotate(14)">
+                <circle class="bulb-halo" cx="0" cy="16" r="20" fill="url(#h-orange)" style="--d: -0.4s"/>
+                <use class="bulb-core" href="#b-orange" style="--d: -0.4s"/>
+            </g>
+            <g transform="translate(146.8, 61.1) rotate(8)">
+                <circle class="bulb-halo" cx="0" cy="16" r="20" fill="url(#h-red)" style="--d: -0.6s"/>
+                <use class="bulb-core" href="#b-red" style="--d: -0.6s"/>
+            </g>
+            <g transform="translate(214.5, 77.8) rotate(4)">
+                <circle class="bulb-halo" cx="0" cy="16" r="20" fill="url(#h-yellow)" style="--d: -0.8s"/>
+                <use class="bulb-core" href="#b-yellow" style="--d: -0.8s"/>
+            </g>
+            <g transform="translate(268.1, 81.5) rotate(1)">
+                <circle class="bulb-halo" cx="0" cy="16" r="20" fill="url(#h-blue)" style="--d: -1s"/>
+                <use class="bulb-core" href="#b-blue" style="--d: -1s"/>
+            </g>
+            <g transform="translate(300, 82) rotate(0)">
+                <circle class="bulb-halo" cx="0" cy="16" r="20" fill="url(#h-red)" style="--d: -1.2s"/>
+                <use class="bulb-core" href="#b-red" style="--d: -1.2s"/>
+            </g>
+            <g transform="translate(331.9, 81.5) rotate(-1)">
+                <circle class="bulb-halo" cx="0" cy="16" r="20" fill="url(#h-green)" style="--d: -1.4s"/>
+                <use class="bulb-core" href="#b-green" style="--d: -1.4s"/>
+            </g>
+            <g transform="translate(385.5, 77.8) rotate(-4)">
+                <circle class="bulb-halo" cx="0" cy="16" r="20" fill="url(#h-yellow)" style="--d: -1.6s"/>
+                <use class="bulb-core" href="#b-yellow" style="--d: -1.6s"/>
+            </g>
+            <g transform="translate(453.2, 61.1) rotate(-8)">
+                <circle class="bulb-halo" cx="0" cy="16" r="20" fill="url(#h-orange)" style="--d: -1.8s"/>
+                <use class="bulb-core" href="#b-orange" style="--d: -1.8s"/>
+            </g>
+            <g transform="translate(468.9, 58.7) rotate(-14)">
+                <circle class="bulb-halo" cx="0" cy="16" r="20" fill="url(#h-blue)" style="--d: -2s"/>
+                <use class="bulb-core" href="#b-blue" style="--d: -2s"/>
+            </g>
+            <g transform="translate(522.3, 62.4) rotate(-6)">
+                <circle class="bulb-halo" cx="0" cy="16" r="20" fill="url(#h-red)" style="--d: -2.2s"/>
+                <use class="bulb-core" href="#b-red" style="--d: -2.2s"/>
+            </g>
+            <g transform="translate(569.7, 44.1) rotate(-18)">
+                <circle class="bulb-halo" cx="0" cy="16" r="20" fill="url(#h-orange)" style="--d: -2.4s"/>
+                <use class="bulb-core" href="#b-orange" style="--d: -2.4s"/>
+            </g>
         </svg>
     </div>
 
